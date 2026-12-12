@@ -1,197 +1,197 @@
 # opis/json-schema at fa37275e1604aee00d2868a22c432302e4455751: upstream file	classes	code lines	status	rust files
-autoload.php	-	21	pending	
-src/CompliantValidator.php	CompliantValidator	34	pending	
-src/ContentEncoding.php	ContentEncoding	5	pending	
-src/ContentMediaType.php	ContentMediaType	5	pending	
-src/Errors/CustomError.php	CustomError	13	pending	
-src/Errors/ErrorContainer.php	ErrorContainer	70	pending	
-src/Errors/ErrorFormatter.php	ErrorFormatter	288	pending	
-src/Errors/ValidationError.php	ValidationError	55	pending	
-src/Exceptions/DuplicateSchemaIdException.php	DuplicateSchemaIdException	22	pending	
-src/Exceptions/InvalidKeywordException.php	InvalidKeywordException	15	pending	
-src/Exceptions/InvalidPragmaException.php	InvalidPragmaException	15	pending	
-src/Exceptions/ParseException.php	ParseException	16	pending	
-src/Exceptions/SchemaException.php	SchemaException	5	pending	
-src/Exceptions/UnresolvedContentEncodingException.php	UnresolvedContentEncodingException	15	pending	
-src/Exceptions/UnresolvedContentMediaTypeException.php	UnresolvedContentMediaTypeException	15	pending	
-src/Exceptions/UnresolvedException.php	UnresolvedException	22	pending	
-src/Exceptions/UnresolvedFilterException.php	UnresolvedFilterException	21	pending	
-src/Exceptions/UnresolvedReferenceException.php	UnresolvedReferenceException	15	pending	
-src/Filter.php	Filter	5	pending	
-src/Filters/CommonFilters.php	CommonFilters	21	pending	
-src/Filters/DataExistsFilter.php	DataExistsFilter	17	pending	
-src/Filters/DateTimeFilters.php	DateTimeFilters	64	pending	
-src/Filters/FilterExistsFilter.php	FilterExistsFilter	27	pending	
-src/Filters/FormatExistsFilter.php	FormatExistsFilter	27	pending	
-src/Filters/GlobalVarExistsFilter.php	GlobalVarExistsFilter	20	pending	
-src/Filters/SchemaExistsFilter.php	SchemaExistsFilter	45	pending	
-src/Filters/SlotExistsFilter.php	SlotExistsFilter	13	pending	
-src/Format.php	Format	5	pending	
-src/Formats/DateTimeFormats.php	DateTimeFormats	30	pending	
-src/Formats/IriFormats.php	IriFormats	75	pending	
-src/Formats/MiscFormats.php	MiscFormats	21	pending	
-src/Formats/UriFormats.php	UriFormats	31	pending	
-src/Helper.php	Helper	233	pending	
-src/Info/DataInfo.php	DataInfo	57	pending	
-src/Info/SchemaInfo.php	SchemaInfo	66	pending	
-src/JsonPointer.php	JsonPointer	259	pending	
-src/Keyword.php	Keyword	6	pending	
-src/KeywordValidator.php	KeywordValidator	6	pending	
-src/KeywordValidators/AbstractKeywordValidator.php	AbstractKeywordValidator	15	pending	
-src/KeywordValidators/CallbackKeywordValidator.php	CallbackKeywordValidator	23	pending	
-src/KeywordValidators/PragmaKeywordValidator.php	PragmaKeywordValidator	29	pending	
-src/Keywords/AbstractRefKeyword.php	AbstractRefKeyword	73	pending	
-src/Keywords/AdditionalItemsKeyword.php	AdditionalItemsKeyword	52	pending	
-src/Keywords/AdditionalPropertiesKeyword.php	AdditionalPropertiesKeyword	46	pending	
-src/Keywords/AllOfKeyword.php	AllOfKeyword	43	pending	
-src/Keywords/AnyOfKeyword.php	AnyOfKeyword	56	pending	
-src/Keywords/ConstDataKeyword.php	ConstDataKeyword	25	pending	
-src/Keywords/ConstKeyword.php	ConstKeyword	21	pending	
-src/Keywords/ContainsKeyword.php	ContainsKeyword	98	pending	
-src/Keywords/ContentEncodingKeyword.php	ContentEncodingKeyword	39	pending	
-src/Keywords/ContentMediaTypeKeyword.php	ContentMediaTypeKeyword	45	pending	
-src/Keywords/ContentSchemaKeyword.php	ContentSchemaKeyword	30	pending	
-src/Keywords/DefaultKeyword.php	DefaultKeyword	23	pending	
-src/Keywords/DependenciesKeyword.php	DependenciesKeyword	58	pending	
-src/Keywords/DependentRequiredKeyword.php	DependentRequiredKeyword	35	pending	
-src/Keywords/DependentSchemasKeyword.php	DependentSchemasKeyword	45	pending	
-src/Keywords/EnumDataKeyword.php	EnumDataKeyword	25	pending	
-src/Keywords/EnumKeyword.php	EnumKeyword	42	pending	
-src/Keywords/ErrorTrait.php	ErrorTrait	26	pending	
-src/Keywords/ExclusiveMaximumDataKeyword.php	ExclusiveMaximumDataKeyword	23	pending	
-src/Keywords/ExclusiveMaximumKeyword.php	ExclusiveMaximumKeyword	21	pending	
-src/Keywords/ExclusiveMinimumDataKeyword.php	ExclusiveMinimumDataKeyword	23	pending	
-src/Keywords/ExclusiveMinimumKeyword.php	ExclusiveMinimumKeyword	21	pending	
-src/Keywords/FiltersKeyword.php	FiltersKeyword	57	pending	
-src/Keywords/FormatDataKeyword.php	FormatDataKeyword	38	pending	
-src/Keywords/FormatKeyword.php	FormatKeyword	46	pending	
-src/Keywords/IfThenElseKeyword.php	IfThenElseKeyword	55	pending	
-src/Keywords/ItemsKeyword.php	ItemsKeyword	101	pending	
-src/Keywords/IterableDataValidationTrait.php	IterableDataValidationTrait	60	pending	
-src/Keywords/MaxItemsDataKeyword.php	MaxItemsDataKeyword	23	pending	
-src/Keywords/MaxItemsKeyword.php	MaxItemsKeyword	28	pending	
-src/Keywords/MaxLengthDataKeyword.php	MaxLengthDataKeyword	23	pending	
-src/Keywords/MaxLengthKeyword.php	MaxLengthKeyword	28	pending	
-src/Keywords/MaxPropertiesDataKeyword.php	MaxPropertiesDataKeyword	23	pending	
-src/Keywords/MaxPropertiesKeywords.php	MaxPropertiesKeywords	28	pending	
-src/Keywords/MaximumDataKeyword.php	MaximumDataKeyword	23	pending	
-src/Keywords/MaximumKeyword.php	MaximumKeyword	25	pending	
-src/Keywords/MinItemsDataKeyword.php	MinItemsDataKeyword	23	pending	
-src/Keywords/MinItemsKeyword.php	MinItemsKeyword	28	pending	
-src/Keywords/MinLengthDataKeyword.php	MinLengthDataKeyword	23	pending	
-src/Keywords/MinLengthKeyword.php	MinLengthKeyword	30	pending	
-src/Keywords/MinPropertiesDataKeyword.php	MinPropertiesDataKeyword	23	pending	
-src/Keywords/MinPropertiesKeyword.php	MinPropertiesKeyword	28	pending	
-src/Keywords/MinimumDataKeyword.php	MinimumDataKeyword	23	pending	
-src/Keywords/MinimumKeyword.php	MinimumKeyword	25	pending	
-src/Keywords/MultipleOfDataKeyword.php	MultipleOfDataKeyword	23	pending	
-src/Keywords/MultipleOfKeyword.php	MultipleOfKeyword	26	pending	
-src/Keywords/NotKeyword.php	NotKeyword	33	pending	
-src/Keywords/OfTrait.php	OfTrait	24	pending	
-src/Keywords/OneOfKeyword.php	OneOfKeyword	61	pending	
-src/Keywords/PatternDataKeyword.php	PatternDataKeyword	26	pending	
-src/Keywords/PatternKeyword.php	PatternKeyword	23	pending	
-src/Keywords/PatternPropertiesKeyword.php	PatternPropertiesKeyword	78	pending	
-src/Keywords/PointerRefKeyword.php	PointerRefKeyword	30	pending	
-src/Keywords/PropertiesKeyword.php	PropertiesKeyword	67	pending	
-src/Keywords/PropertyNamesKeyword.php	PropertyNamesKeyword	40	pending	
-src/Keywords/RecursiveRefKeyword.php	RecursiveRefKeyword	88	pending	
-src/Keywords/RequiredDataKeyword.php	RequiredDataKeyword	43	pending	
-src/Keywords/RequiredKeyword.php	RequiredKeyword	36	pending	
-src/Keywords/SlotsKeyword.php	SlotsKeyword	87	pending	
-src/Keywords/TemplateRefKeyword.php	TemplateRefKeyword	77	pending	
-src/Keywords/TypeKeyword.php	TypeKeyword	28	pending	
-src/Keywords/URIRefKeyword.php	URIRefKeyword	30	pending	
-src/Keywords/UnevaluatedItemsKeyword.php	UnevaluatedItemsKeyword	42	pending	
-src/Keywords/UnevaluatedPropertiesKeyword.php	UnevaluatedPropertiesKeyword	42	pending	
-src/Keywords/UniqueItemsDataKeyword.php	UniqueItemsDataKeyword	21	pending	
-src/Keywords/UniqueItemsKeyword.php	UniqueItemsKeyword	31	pending	
-src/Parsers/DataKeywordTrait.php	DataKeywordTrait	26	pending	
-src/Parsers/DefaultVocabulary.php	DefaultVocabulary	28	pending	
-src/Parsers/Draft.php	Draft	30	pending	
-src/Parsers/DraftOptionTrait.php	DraftOptionTrait	19	pending	
-src/Parsers/Drafts/Draft06.php	Draft06	96	pending	
-src/Parsers/Drafts/Draft07.php	Draft07	15	pending	
-src/Parsers/Drafts/Draft201909.php	Draft201909	108	pending	
-src/Parsers/Drafts/Draft202012.php	Draft202012	111	pending	
-src/Parsers/KeywordParser.php	KeywordParser	23	pending	
-src/Parsers/KeywordParserTrait.php	KeywordParserTrait	30	pending	
-src/Parsers/KeywordValidatorParser.php	KeywordValidatorParser	8	pending	
-src/Parsers/KeywordValidators/PragmaKeywordValidatorParser.php	PragmaKeywordValidatorParser	28	pending	
-src/Parsers/Keywords/AdditionalItemsKeywordParser.php	AdditionalItemsKeywordParser	30	pending	
-src/Parsers/Keywords/AdditionalPropertiesKeywordParser.php	AdditionalPropertiesKeywordParser	24	pending	
-src/Parsers/Keywords/AllOfKeywordParser.php	AllOfKeywordParser	42	pending	
-src/Parsers/Keywords/AnyOfKeywordParser.php	AnyOfKeywordParser	42	pending	
-src/Parsers/Keywords/ConstKeywordParser.php	ConstKeywordParser	40	pending	
-src/Parsers/Keywords/ContainsKeywordParser.php	ContainsKeywordParser	56	pending	
-src/Parsers/Keywords/ContentEncodingKeywordParser.php	ContentEncodingKeywordParser	29	pending	
-src/Parsers/Keywords/ContentMediaTypeKeywordParser.php	ContentMediaTypeKeywordParser	29	pending	
-src/Parsers/Keywords/ContentSchemaKeywordParser.php	ContentSchemaKeywordParser	28	pending	
-src/Parsers/Keywords/DefaultKeywordParser.php	DefaultKeywordParser	46	pending	
-src/Parsers/Keywords/DependenciesKeywordParser.php	DependenciesKeywordParser	48	pending	
-src/Parsers/Keywords/DependentRequiredKeywordParser.php	DependentRequiredKeywordParser	39	pending	
-src/Parsers/Keywords/DependentSchemasKeywordParser.php	DependentSchemasKeywordParser	41	pending	
-src/Parsers/Keywords/EnumKeywordParser.php	EnumKeywordParser	67	pending	
-src/Parsers/Keywords/ExclusiveMaximumKeywordParser.php	ExclusiveMaximumKeywordParser	37	pending	
-src/Parsers/Keywords/ExclusiveMinimumKeywordParser.php	ExclusiveMinimumKeywordParser	37	pending	
-src/Parsers/Keywords/FiltersKeywordParser.php	FiltersKeywordParser	101	pending	
-src/Parsers/Keywords/FormatKeywordParser.php	FormatKeywordParser	36	pending	
-src/Parsers/Keywords/IfThenElseKeywordParser.php	IfThenElseKeywordParser	65	pending	
-src/Parsers/Keywords/ItemsKeywordParser.php	ItemsKeywordParser	82	pending	
-src/Parsers/Keywords/MaxItemsKeywordParser.php	MaxItemsKeywordParser	31	pending	
-src/Parsers/Keywords/MaxLengthKeywordParser.php	MaxLengthKeywordParser	31	pending	
-src/Parsers/Keywords/MaxPropertiesKeywordParser.php	MaxPropertiesKeywordParser	31	pending	
-src/Parsers/Keywords/MaximumKeywordParser.php	MaximumKeywordParser	52	pending	
-src/Parsers/Keywords/MinItemsKeywordParser.php	MinItemsKeywordParser	34	pending	
-src/Parsers/Keywords/MinLengthKeywordParser.php	MinLengthKeywordParser	34	pending	
-src/Parsers/Keywords/MinPropertiesKeywordParser.php	MinPropertiesKeywordParser	34	pending	
-src/Parsers/Keywords/MinimumKeywordParser.php	MinimumKeywordParser	52	pending	
-src/Parsers/Keywords/MultipleOfKeywordParser.php	MultipleOfKeywordParser	34	pending	
-src/Parsers/Keywords/NotKeywordParser.php	NotKeywordParser	28	pending	
-src/Parsers/Keywords/OneOfKeywordParser.php	OneOfKeywordParser	46	pending	
-src/Parsers/Keywords/PatternKeywordParser.php	PatternKeywordParser	34	pending	
-src/Parsers/Keywords/PatternPropertiesKeywordParser.php	PatternPropertiesKeywordParser	34	pending	
-src/Parsers/Keywords/PropertiesKeywordParser.php	PropertiesKeywordParser	31	pending	
-src/Parsers/Keywords/PropertyNamesKeywordParser.php	PropertyNamesKeywordParser	28	pending	
-src/Parsers/Keywords/RefKeywordParser.php	RefKeywordParser	158	pending	
-src/Parsers/Keywords/RequiredKeywordParser.php	RequiredKeywordParser	59	pending	
-src/Parsers/Keywords/SlotsKeywordParser.php	SlotsKeywordParser	33	pending	
-src/Parsers/Keywords/TypeKeywordParser.php	TypeKeywordParser	43	pending	
-src/Parsers/Keywords/UnevaluatedItemsKeywordParser.php	UnevaluatedItemsKeywordParser	34	pending	
-src/Parsers/Keywords/UnevaluatedPropertiesKeywordParser.php	UnevaluatedPropertiesKeywordParser	31	pending	
-src/Parsers/Keywords/UniqueItemsKeywordParser.php	UniqueItemsKeywordParser	31	pending	
-src/Parsers/PragmaParser.php	PragmaParser	32	pending	
-src/Parsers/Pragmas/CastPragmaParser.php	CastPragmaParser	20	pending	
-src/Parsers/Pragmas/GlobalsPragmaParser.php	GlobalsPragmaParser	21	pending	
-src/Parsers/Pragmas/MaxErrorsPragmaParser.php	MaxErrorsPragmaParser	19	pending	
-src/Parsers/Pragmas/SlotsPragmaParser.php	SlotsPragmaParser	36	pending	
-src/Parsers/ResolverTrait.php	ResolverTrait	14	pending	
-src/Parsers/SchemaParser.php	SchemaParser	388	pending	
-src/Parsers/VariablesTrait.php	VariablesTrait	16	pending	
-src/Parsers/Vocabulary.php	Vocabulary	55	pending	
-src/Pragma.php	Pragma	6	pending	
-src/Pragmas/CastPragma.php	CastPragma	114	pending	
-src/Pragmas/GlobalsPragma.php	GlobalsPragma	28	pending	
-src/Pragmas/MaxErrorsPragma.php	MaxErrorsPragma	23	pending	
-src/Pragmas/SlotsPragma.php	SlotsPragma	20	pending	
-src/Resolvers/ContentEncodingResolver.php	ContentEncodingResolver	69	pending	
-src/Resolvers/ContentMediaTypeResolver.php	ContentMediaTypeResolver	76	pending	
-src/Resolvers/FilterResolver.php	FilterResolver	145	pending	
-src/Resolvers/FormatResolver.php	FormatResolver	75	pending	
-src/Resolvers/SchemaResolver.php	SchemaResolver	198	pending	
-src/Schema.php	Schema	6	pending	
-src/SchemaLoader.php	SchemaLoader	282	pending	
-src/SchemaValidator.php	SchemaValidator	6	pending	
-src/Schemas/AbstractSchema.php	AbstractSchema	15	pending	
-src/Schemas/BooleanSchema.php	BooleanSchema	20	pending	
-src/Schemas/EmptySchema.php	EmptySchema	24	pending	
-src/Schemas/ExceptionSchema.php	ExceptionSchema	18	pending	
-src/Schemas/LazySchema.php	LazySchema	25	pending	
-src/Schemas/ObjectSchema.php	ObjectSchema	86	pending	
-src/Uri.php	Uri	44	pending	
-src/ValidationContext.php	ValidationContext	488	pending	
-src/ValidationResult.php	ValidationResult	29	pending	
-src/Validator.php	Validator	180	pending	
-src/Variables.php	Variables	5	pending	
-src/Variables/RefVariablesContainer.php	RefVariablesContainer	50	pending	
-src/Variables/VariablesContainer.php	VariablesContainer	91	pending	
+autoload.php	-	21	n/a: Composer class loader; Rust modules need none	
+src/CompliantValidator.php	CompliantValidator	34	ported	crates/json-schema/src/validator.rs
+src/ContentEncoding.php	ContentEncoding	5	ported	crates/json-schema/src/schema.rs
+src/ContentMediaType.php	ContentMediaType	5	ported	crates/json-schema/src/schema.rs
+src/Errors/CustomError.php	CustomError	13	ported	crates/json-schema/src/errors.rs
+src/Errors/ErrorContainer.php	ErrorContainer	70	ported	crates/json-schema/src/errors.rs
+src/Errors/ErrorFormatter.php	ErrorFormatter	288	ported	crates/json-schema/src/error_formatter.rs
+src/Errors/ValidationError.php	ValidationError	55	ported	crates/json-schema/src/errors.rs
+src/Exceptions/DuplicateSchemaIdException.php	DuplicateSchemaIdException	22	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/InvalidKeywordException.php	InvalidKeywordException	15	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/InvalidPragmaException.php	InvalidPragmaException	15	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/ParseException.php	ParseException	16	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/SchemaException.php	SchemaException	5	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/UnresolvedContentEncodingException.php	UnresolvedContentEncodingException	15	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/UnresolvedContentMediaTypeException.php	UnresolvedContentMediaTypeException	15	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/UnresolvedException.php	UnresolvedException	22	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/UnresolvedFilterException.php	UnresolvedFilterException	21	ported	crates/json-schema/src/exceptions.rs
+src/Exceptions/UnresolvedReferenceException.php	UnresolvedReferenceException	15	ported	crates/json-schema/src/exceptions.rs
+src/Filter.php	Filter	5	ported	crates/json-schema/src/schema.rs
+src/Filters/CommonFilters.php	CommonFilters	21	ported	crates/json-schema/src/filters/common.rs
+src/Filters/DataExistsFilter.php	DataExistsFilter	17	ported	crates/json-schema/src/filters.rs
+src/Filters/DateTimeFilters.php	DateTimeFilters	64	ported	crates/json-schema/src/filters/date_time.rs
+src/Filters/FilterExistsFilter.php	FilterExistsFilter	27	ported	crates/json-schema/src/filters.rs
+src/Filters/FormatExistsFilter.php	FormatExistsFilter	27	ported	crates/json-schema/src/filters.rs
+src/Filters/GlobalVarExistsFilter.php	GlobalVarExistsFilter	20	ported	crates/json-schema/src/filters.rs
+src/Filters/SchemaExistsFilter.php	SchemaExistsFilter	45	ported	crates/json-schema/src/filters.rs
+src/Filters/SlotExistsFilter.php	SlotExistsFilter	13	ported	crates/json-schema/src/filters.rs
+src/Format.php	Format	5	ported	crates/json-schema/src/schema.rs
+src/Formats/DateTimeFormats.php	DateTimeFormats	30	ported	crates/json-schema/src/formats.rs
+src/Formats/IriFormats.php	IriFormats	75	ported	crates/json-schema/src/formats.rs
+src/Formats/MiscFormats.php	MiscFormats	21	ported	crates/json-schema/src/formats.rs
+src/Formats/UriFormats.php	UriFormats	31	ported	crates/json-schema/src/formats.rs
+src/Helper.php	Helper	233	ported	crates/json-schema/src/helper.rs
+src/Info/DataInfo.php	DataInfo	57	ported	crates/json-schema/src/info.rs
+src/Info/SchemaInfo.php	SchemaInfo	66	ported	crates/json-schema/src/info.rs
+src/JsonPointer.php	JsonPointer	259	ported	crates/json-schema/src/json_pointer.rs
+src/Keyword.php	Keyword	6	ported	crates/json-schema/src/schema.rs
+src/KeywordValidator.php	KeywordValidator	6	ported	crates/json-schema/src/schema.rs
+src/KeywordValidators/AbstractKeywordValidator.php	AbstractKeywordValidator	15	ported	crates/json-schema/src/keyword_validators.rs
+src/KeywordValidators/CallbackKeywordValidator.php	CallbackKeywordValidator	23	ported	crates/json-schema/src/keyword_validators.rs
+src/KeywordValidators/PragmaKeywordValidator.php	PragmaKeywordValidator	29	ported	crates/json-schema/src/keyword_validators.rs
+src/Keywords/AbstractRefKeyword.php	AbstractRefKeyword	73	ported	crates/json-schema/src/keywords/refs.rs
+src/Keywords/AdditionalItemsKeyword.php	AdditionalItemsKeyword	52	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/AdditionalPropertiesKeyword.php	AdditionalPropertiesKeyword	46	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/AllOfKeyword.php	AllOfKeyword	43	ported	crates/json-schema/src/keywords/conditional.rs
+src/Keywords/AnyOfKeyword.php	AnyOfKeyword	56	ported	crates/json-schema/src/keywords/conditional.rs
+src/Keywords/ConstDataKeyword.php	ConstDataKeyword	25	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/ConstKeyword.php	ConstKeyword	21	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/ContainsKeyword.php	ContainsKeyword	98	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/ContentEncodingKeyword.php	ContentEncodingKeyword	39	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/ContentMediaTypeKeyword.php	ContentMediaTypeKeyword	45	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/ContentSchemaKeyword.php	ContentSchemaKeyword	30	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/DefaultKeyword.php	DefaultKeyword	23	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/DependenciesKeyword.php	DependenciesKeyword	58	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/DependentRequiredKeyword.php	DependentRequiredKeyword	35	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/DependentSchemasKeyword.php	DependentSchemasKeyword	45	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/EnumDataKeyword.php	EnumDataKeyword	25	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/EnumKeyword.php	EnumKeyword	42	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/ErrorTrait.php	ErrorTrait	26	ported	crates/json-schema/src/keywords/mod.rs
+src/Keywords/ExclusiveMaximumDataKeyword.php	ExclusiveMaximumDataKeyword	23	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/ExclusiveMaximumKeyword.php	ExclusiveMaximumKeyword	21	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/ExclusiveMinimumDataKeyword.php	ExclusiveMinimumDataKeyword	23	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/ExclusiveMinimumKeyword.php	ExclusiveMinimumKeyword	21	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/FiltersKeyword.php	FiltersKeyword	57	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/FormatDataKeyword.php	FormatDataKeyword	38	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/FormatKeyword.php	FormatKeyword	46	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/IfThenElseKeyword.php	IfThenElseKeyword	55	ported	crates/json-schema/src/keywords/conditional.rs
+src/Keywords/ItemsKeyword.php	ItemsKeyword	101	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/IterableDataValidationTrait.php	IterableDataValidationTrait	60	ported	crates/json-schema/src/keywords/mod.rs
+src/Keywords/MaxItemsDataKeyword.php	MaxItemsDataKeyword	23	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/MaxItemsKeyword.php	MaxItemsKeyword	28	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/MaxLengthDataKeyword.php	MaxLengthDataKeyword	23	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/MaxLengthKeyword.php	MaxLengthKeyword	28	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/MaxPropertiesDataKeyword.php	MaxPropertiesDataKeyword	23	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/MaxPropertiesKeywords.php	MaxPropertiesKeywords	28	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/MaximumDataKeyword.php	MaximumDataKeyword	23	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/MaximumKeyword.php	MaximumKeyword	25	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/MinItemsDataKeyword.php	MinItemsDataKeyword	23	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/MinItemsKeyword.php	MinItemsKeyword	28	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/MinLengthDataKeyword.php	MinLengthDataKeyword	23	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/MinLengthKeyword.php	MinLengthKeyword	30	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/MinPropertiesDataKeyword.php	MinPropertiesDataKeyword	23	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/MinPropertiesKeyword.php	MinPropertiesKeyword	28	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/MinimumDataKeyword.php	MinimumDataKeyword	23	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/MinimumKeyword.php	MinimumKeyword	25	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/MultipleOfDataKeyword.php	MultipleOfDataKeyword	23	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/MultipleOfKeyword.php	MultipleOfKeyword	26	ported	crates/json-schema/src/keywords/number.rs
+src/Keywords/NotKeyword.php	NotKeyword	33	ported	crates/json-schema/src/keywords/conditional.rs
+src/Keywords/OfTrait.php	OfTrait	24	ported	crates/json-schema/src/keywords/mod.rs
+src/Keywords/OneOfKeyword.php	OneOfKeyword	61	ported	crates/json-schema/src/keywords/conditional.rs
+src/Keywords/PatternDataKeyword.php	PatternDataKeyword	26	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/PatternKeyword.php	PatternKeyword	23	ported	crates/json-schema/src/keywords/string.rs
+src/Keywords/PatternPropertiesKeyword.php	PatternPropertiesKeyword	78	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/PointerRefKeyword.php	PointerRefKeyword	30	ported	crates/json-schema/src/keywords/refs.rs
+src/Keywords/PropertiesKeyword.php	PropertiesKeyword	67	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/PropertyNamesKeyword.php	PropertyNamesKeyword	40	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/RecursiveRefKeyword.php	RecursiveRefKeyword	88	ported	crates/json-schema/src/keywords/refs.rs
+src/Keywords/RequiredDataKeyword.php	RequiredDataKeyword	43	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/RequiredKeyword.php	RequiredKeyword	36	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/SlotsKeyword.php	SlotsKeyword	87	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/TemplateRefKeyword.php	TemplateRefKeyword	77	ported	crates/json-schema/src/keywords/refs.rs
+src/Keywords/TypeKeyword.php	TypeKeyword	28	ported	crates/json-schema/src/keywords/generic.rs
+src/Keywords/URIRefKeyword.php	URIRefKeyword	30	ported	crates/json-schema/src/keywords/refs.rs
+src/Keywords/UnevaluatedItemsKeyword.php	UnevaluatedItemsKeyword	42	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/UnevaluatedPropertiesKeyword.php	UnevaluatedPropertiesKeyword	42	ported	crates/json-schema/src/keywords/object.rs
+src/Keywords/UniqueItemsDataKeyword.php	UniqueItemsDataKeyword	21	ported	crates/json-schema/src/keywords/array.rs
+src/Keywords/UniqueItemsKeyword.php	UniqueItemsKeyword	31	ported	crates/json-schema/src/keywords/array.rs
+src/Parsers/DataKeywordTrait.php	DataKeywordTrait	26	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/DefaultVocabulary.php	DefaultVocabulary	28	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/Draft.php	Draft	30	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/DraftOptionTrait.php	DraftOptionTrait	19	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/Drafts/Draft06.php	Draft06	96	ported	crates/json-schema/src/parsers/drafts.rs
+src/Parsers/Drafts/Draft07.php	Draft07	15	ported	crates/json-schema/src/parsers/drafts.rs
+src/Parsers/Drafts/Draft201909.php	Draft201909	108	ported	crates/json-schema/src/parsers/drafts.rs
+src/Parsers/Drafts/Draft202012.php	Draft202012	111	ported	crates/json-schema/src/parsers/drafts.rs
+src/Parsers/KeywordParser.php	KeywordParser	23	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/KeywordParserTrait.php	KeywordParserTrait	30	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/KeywordValidatorParser.php	KeywordValidatorParser	8	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/KeywordValidators/PragmaKeywordValidatorParser.php	PragmaKeywordValidatorParser	28	ported	crates/json-schema/src/parsers/keyword_validators.rs
+src/Parsers/Keywords/AdditionalItemsKeywordParser.php	AdditionalItemsKeywordParser	30	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/AdditionalPropertiesKeywordParser.php	AdditionalPropertiesKeywordParser	24	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/AllOfKeywordParser.php	AllOfKeywordParser	42	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/AnyOfKeywordParser.php	AnyOfKeywordParser	42	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ConstKeywordParser.php	ConstKeywordParser	40	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ContainsKeywordParser.php	ContainsKeywordParser	56	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ContentEncodingKeywordParser.php	ContentEncodingKeywordParser	29	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ContentMediaTypeKeywordParser.php	ContentMediaTypeKeywordParser	29	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ContentSchemaKeywordParser.php	ContentSchemaKeywordParser	28	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/DefaultKeywordParser.php	DefaultKeywordParser	46	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/DependenciesKeywordParser.php	DependenciesKeywordParser	48	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/DependentRequiredKeywordParser.php	DependentRequiredKeywordParser	39	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/DependentSchemasKeywordParser.php	DependentSchemasKeywordParser	41	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/EnumKeywordParser.php	EnumKeywordParser	67	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ExclusiveMaximumKeywordParser.php	ExclusiveMaximumKeywordParser	37	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ExclusiveMinimumKeywordParser.php	ExclusiveMinimumKeywordParser	37	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/FiltersKeywordParser.php	FiltersKeywordParser	101	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/FormatKeywordParser.php	FormatKeywordParser	36	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/IfThenElseKeywordParser.php	IfThenElseKeywordParser	65	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/ItemsKeywordParser.php	ItemsKeywordParser	82	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MaxItemsKeywordParser.php	MaxItemsKeywordParser	31	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MaxLengthKeywordParser.php	MaxLengthKeywordParser	31	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MaxPropertiesKeywordParser.php	MaxPropertiesKeywordParser	31	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MaximumKeywordParser.php	MaximumKeywordParser	52	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MinItemsKeywordParser.php	MinItemsKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MinLengthKeywordParser.php	MinLengthKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MinPropertiesKeywordParser.php	MinPropertiesKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MinimumKeywordParser.php	MinimumKeywordParser	52	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/MultipleOfKeywordParser.php	MultipleOfKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/NotKeywordParser.php	NotKeywordParser	28	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/OneOfKeywordParser.php	OneOfKeywordParser	46	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/PatternKeywordParser.php	PatternKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/PatternPropertiesKeywordParser.php	PatternPropertiesKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/PropertiesKeywordParser.php	PropertiesKeywordParser	31	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/PropertyNamesKeywordParser.php	PropertyNamesKeywordParser	28	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/RefKeywordParser.php	RefKeywordParser	158	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/RequiredKeywordParser.php	RequiredKeywordParser	59	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/SlotsKeywordParser.php	SlotsKeywordParser	33	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/TypeKeywordParser.php	TypeKeywordParser	43	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/UnevaluatedItemsKeywordParser.php	UnevaluatedItemsKeywordParser	34	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/UnevaluatedPropertiesKeywordParser.php	UnevaluatedPropertiesKeywordParser	31	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/Keywords/UniqueItemsKeywordParser.php	UniqueItemsKeywordParser	31	ported	crates/json-schema/src/parsers/keywords.rs
+src/Parsers/PragmaParser.php	PragmaParser	32	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/Pragmas/CastPragmaParser.php	CastPragmaParser	20	ported	crates/json-schema/src/parsers/pragmas.rs
+src/Parsers/Pragmas/GlobalsPragmaParser.php	GlobalsPragmaParser	21	ported	crates/json-schema/src/parsers/pragmas.rs
+src/Parsers/Pragmas/MaxErrorsPragmaParser.php	MaxErrorsPragmaParser	19	ported	crates/json-schema/src/parsers/pragmas.rs
+src/Parsers/Pragmas/SlotsPragmaParser.php	SlotsPragmaParser	36	ported	crates/json-schema/src/parsers/pragmas.rs
+src/Parsers/ResolverTrait.php	ResolverTrait	14	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/SchemaParser.php	SchemaParser	388	ported	crates/json-schema/src/parsers/schema_parser.rs
+src/Parsers/VariablesTrait.php	VariablesTrait	16	ported	crates/json-schema/src/parsers/mod.rs
+src/Parsers/Vocabulary.php	Vocabulary	55	ported	crates/json-schema/src/parsers/mod.rs
+src/Pragma.php	Pragma	6	ported	crates/json-schema/src/schema.rs
+src/Pragmas/CastPragma.php	CastPragma	114	ported	crates/json-schema/src/pragmas.rs
+src/Pragmas/GlobalsPragma.php	GlobalsPragma	28	ported	crates/json-schema/src/pragmas.rs
+src/Pragmas/MaxErrorsPragma.php	MaxErrorsPragma	23	ported	crates/json-schema/src/pragmas.rs
+src/Pragmas/SlotsPragma.php	SlotsPragma	20	ported	crates/json-schema/src/pragmas.rs
+src/Resolvers/ContentEncodingResolver.php	ContentEncodingResolver	69	ported	crates/json-schema/src/resolvers.rs
+src/Resolvers/ContentMediaTypeResolver.php	ContentMediaTypeResolver	76	ported	crates/json-schema/src/resolvers.rs
+src/Resolvers/FilterResolver.php	FilterResolver	145	ported	crates/json-schema/src/resolvers.rs
+src/Resolvers/FormatResolver.php	FormatResolver	75	ported	crates/json-schema/src/resolvers.rs
+src/Resolvers/SchemaResolver.php	SchemaResolver	198	ported	crates/json-schema/src/resolvers.rs
+src/Schema.php	Schema	6	ported	crates/json-schema/src/schema.rs
+src/SchemaLoader.php	SchemaLoader	282	ported	crates/json-schema/src/schema_loader.rs
+src/SchemaValidator.php	SchemaValidator	6	ported	crates/json-schema/src/schema.rs
+src/Schemas/AbstractSchema.php	AbstractSchema	15	ported	crates/json-schema/src/schemas.rs
+src/Schemas/BooleanSchema.php	BooleanSchema	20	ported	crates/json-schema/src/schemas.rs
+src/Schemas/EmptySchema.php	EmptySchema	24	ported	crates/json-schema/src/schemas.rs
+src/Schemas/ExceptionSchema.php	ExceptionSchema	18	ported	crates/json-schema/src/schemas.rs
+src/Schemas/LazySchema.php	LazySchema	25	ported	crates/json-schema/src/schemas.rs
+src/Schemas/ObjectSchema.php	ObjectSchema	86	ported	crates/json-schema/src/schemas.rs
+src/Uri.php	Uri	44	ported	crates/json-schema/src/uri.rs
+src/ValidationContext.php	ValidationContext	488	ported	crates/json-schema/src/validation_context.rs
+src/ValidationResult.php	ValidationResult	29	ported	crates/json-schema/src/validator.rs
+src/Validator.php	Validator	180	ported	crates/json-schema/src/validator.rs
+src/Variables.php	Variables	5	ported	crates/json-schema/src/schema.rs
+src/Variables/RefVariablesContainer.php	RefVariablesContainer	50	ported	crates/json-schema/src/variables.rs
+src/Variables/VariablesContainer.php	VariablesContainer	91	ported	crates/json-schema/src/variables.rs
