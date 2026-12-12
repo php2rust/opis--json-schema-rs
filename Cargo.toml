@@ -1,10 +1,20 @@
 [workspace]
 members = [
     "crates/string",
+    "crates/uri",
 ]
 resolver = "3"
 
+# PHP behaviour crates from php2rust/compatibility-tools, at the commit
+# symfony--symfony-rs uses (its YAML loader tests depend on these crates).
+# The aliases keep `php_value::` and `php_pcre::` in code. To work on
+# several repositories, override a git source with a local path in an
+# uncommitted .cargo/config.toml.
 [workspace.dependencies]
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
+# This repository's own crates.
+opis-string = { path = "crates/string" }
 rstest = { version = "0.28.0", default-features = false }
 serde_json = "1.0.154"
 

@@ -1,6 +1,6 @@
 # opis/uri at d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47: upstream test	method	status	rust test
-tests/PunycodeTest.php	PunycodeTest::testInvalidData	pending	
-tests/PunycodeTest.php	PunycodeTest::testValidData	pending	
-tests/UriMergeTest.php	UriMergeTest::testMerge	pending	
-tests/UriTemplateTest.php	UriTemplateTest::testJSON	pending	
-tests/UriTemplateTest.php	UriTemplateTest::testResolve	pending	
+tests/PunycodeTest.php	PunycodeTest::testInvalidData	ported	crates/uri/tests/punycode_test.rs::testInvalidData
+tests/PunycodeTest.php	PunycodeTest::testValidData	ported	crates/uri/tests/punycode_test.rs::testValidData
+tests/UriMergeTest.php	UriMergeTest::testMerge	ported	crates/uri/tests/uri_merge_test.rs::testMerge
+tests/UriTemplateTest.php	UriTemplateTest::testJSON	ported	crates/uri/tests/uri_template_test.rs::testJSON
+tests/UriTemplateTest.php	UriTemplateTest::testResolve	ported	crates/uri/tests/uri_template_test.rs::testResolve
