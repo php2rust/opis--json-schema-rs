@@ -1,0 +1,3 @@
+# Other upstream sources, at a tag or a commit, checked out at
+# upstream/<name> by scripts/fetch-upstream.sh.
+# name	repository	tag or commit

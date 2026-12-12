@@ -1,0 +1,6 @@
+# opis/uri at d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47: upstream file	classes	code lines	status	rust files
+autoload.php	-	21	pending	
+src/Punycode.php	Punycode	199	pending	
+src/PunycodeException.php	PunycodeException	5	pending	
+src/Uri.php	Uri	626	pending	
+src/UriTemplate.php	UriTemplate	415	pending	

@@ -1,0 +1,10 @@
+# rust file	package	upstream path	reference
+crates/string/src/exception.rs	opis/string	src/Exception/UnicodeException.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/exception.rs	opis/string	src/Exception/InvalidStringException.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/exception.rs	opis/string	src/Exception/InvalidCodePointException.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	src/UnicodeString.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/ascii.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/fold.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/lower.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/upper.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/tests/unicode_string_test.rs	opis/string	tests/UnicodeStringTest.php	56523d2610f4bf77b7400644b4cadf578b157a11

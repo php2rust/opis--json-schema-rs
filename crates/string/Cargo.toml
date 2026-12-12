@@ -1,0 +1,24 @@
+[package]
+name = "opis-string"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Port of opis/string"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+# iconv($encoding, 'UTF-8', $string) in UnicodeString::from()
+encoding_rs = "0.8.44"
+
+[dev-dependencies]
+rstest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
