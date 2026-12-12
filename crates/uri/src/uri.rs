@@ -133,6 +133,13 @@ pub enum UriRef<'a> {
     None,
 }
 
+impl<T: Into<Self>> From<Option<T>> for UriRef<'_> {
+    /// `null` for `None`.
+    fn from(value: Option<T>) -> Self {
+        value.map_or(Self::None, Into::into)
+    }
+}
+
 impl<'a> From<&'a Uri> for UriRef<'a> {
     fn from(uri: &'a Uri) -> Self {
         Self::Uri(uri)
