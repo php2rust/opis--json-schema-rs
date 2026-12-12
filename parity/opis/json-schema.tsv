@@ -1,41 +1,41 @@
 # opis/json-schema at fa37275e1604aee00d2868a22c432302e4455751: upstream test	method	status	rust test
-tests/ArrayTypeTest.php	ArrayTypeTest::testValidations	pending	
-tests/BasicTest.php	BasicTest::testValidations	pending	
-tests/BooleanTypeTest.php	BooleanTypeTest::testValidations	pending	
-tests/DataTest.php	DataTest::testValidations	pending	
-tests/ErrorFormatterTest.php	ErrorFormatterTest::testFormatter	pending	
-tests/FiltersTest.php	FiltersTest::testValidations	pending	
-tests/HelperTest.php	HelperTest::testConvertAssocArrayToObject	pending	
-tests/HelperTest.php	HelperTest::testConvertAssocArrayToObjectWithScalar	pending	
-tests/HelperTest.php	HelperTest::testConvertAssocArrayWithIndexedArrayToObject	pending	
-tests/HelperTest.php	HelperTest::testConvertAssocArrayWithObjectToObject	pending	
-tests/IntegerTypeTest.php	IntegerTypeTest::testValidations	pending	
-tests/MapperTest.php	MapperTest::testValidations	pending	
-tests/MultipleTypesTest.php	MultipleTypesTest::testValidations	pending	
-tests/NullTypeTest.php	NullTypeTest::testValidations	pending	
-tests/NumberTypeTest.php	NumberTypeTest::testValidations	pending	
-tests/ObjectTypeTest.php	ObjectTypeTest::testValidations	pending	
-tests/OfficialDraft201909Test.php	OfficialDraft201909Test::testBasic	pending	
-tests/OfficialDraft201909Test.php	OfficialDraft201909Test::testOptional	pending	
-tests/OfficialDraft201909Test.php	OfficialDraft201909Test::testSelf	pending	
-tests/OfficialDraft202012Test.php	OfficialDraft202012Test::testBasic	pending	
-tests/OfficialDraft202012Test.php	OfficialDraft202012Test::testOptional	pending	
-tests/OfficialDraft202012Test.php	OfficialDraft202012Test::testSelf	pending	
-tests/OfficialDraft6Test.php	OfficialDraft6Test::testBasic	pending	
-tests/OfficialDraft6Test.php	OfficialDraft6Test::testOptional	pending	
-tests/OfficialDraft6Test.php	OfficialDraft6Test::testSelf	pending	
-tests/OfficialDraft7Test.php	OfficialDraft7Test::testBasic	pending	
-tests/OfficialDraft7Test.php	OfficialDraft7Test::testOptional	pending	
-tests/OfficialDraft7Test.php	OfficialDraft7Test::testSelf	pending	
-tests/PragmaTest.php	PragmaTest::testValidations	pending	
-tests/RefTest.php	RefTest::testValidations	pending	
-tests/SlotTest.php	SlotTest::testValidations	pending	
-tests/StringTypeTest.php	StringTypeTest::testValidations	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testDraftRefusesTrailingNewline	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testFormatFunctionsRefuseTrailingNewline	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testFormatRefusesTrailingNewline	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testIdnEmailRefusesTrailingNewline	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testParseRefusesTrailingNewlineAfterFragment	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testRelativePointerFormatRefusesTrailingNewline	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testRelativePointerRefusesTrailingNewline	pending	
-tests/TrailingNewlineTest.php	TrailingNewlineTest::testShiftRefusesIndexWithTrailingNewline	pending	
+tests/ArrayTypeTest.php	ArrayTypeTest::testValidations	ported	crates/json-schema/tests/array_type_test.rs::testValidations
+tests/BasicTest.php	BasicTest::testValidations	ported	crates/json-schema/tests/basic_test.rs::testValidations
+tests/BooleanTypeTest.php	BooleanTypeTest::testValidations	ported	crates/json-schema/tests/boolean_type_test.rs::testValidations
+tests/DataTest.php	DataTest::testValidations	ported	crates/json-schema/tests/data_test.rs::testValidations
+tests/ErrorFormatterTest.php	ErrorFormatterTest::testFormatter	ported	crates/json-schema/tests/error_formatter_test.rs::testFormatter
+tests/FiltersTest.php	FiltersTest::testValidations	ported	crates/json-schema/tests/filters_test.rs::testValidations
+tests/HelperTest.php	HelperTest::testConvertAssocArrayToObject	ported	crates/json-schema/tests/helper_test.rs::testConvertAssocArrayToObject
+tests/HelperTest.php	HelperTest::testConvertAssocArrayToObjectWithScalar	ported	crates/json-schema/tests/helper_test.rs::testConvertAssocArrayToObjectWithScalar
+tests/HelperTest.php	HelperTest::testConvertAssocArrayWithIndexedArrayToObject	ported	crates/json-schema/tests/helper_test.rs::testConvertAssocArrayWithIndexedArrayToObject
+tests/HelperTest.php	HelperTest::testConvertAssocArrayWithObjectToObject	ported	crates/json-schema/tests/helper_test.rs::testConvertAssocArrayWithObjectToObject
+tests/IntegerTypeTest.php	IntegerTypeTest::testValidations	ported	crates/json-schema/tests/integer_type_test.rs::testValidations
+tests/MapperTest.php	MapperTest::testValidations	ported	crates/json-schema/tests/mapper_test.rs::testValidations
+tests/MultipleTypesTest.php	MultipleTypesTest::testValidations	ported	crates/json-schema/tests/multiple_types_test.rs::testValidations
+tests/NullTypeTest.php	NullTypeTest::testValidations	ported	crates/json-schema/tests/null_type_test.rs::testValidations
+tests/NumberTypeTest.php	NumberTypeTest::testValidations	ported	crates/json-schema/tests/number_type_test.rs::testValidations
+tests/ObjectTypeTest.php	ObjectTypeTest::testValidations	ported	crates/json-schema/tests/object_type_test.rs::testValidations
+tests/OfficialDraft201909Test.php	OfficialDraft201909Test::testBasic	ported	crates/json-schema/tests/official_draft201909_test.rs::testBasic
+tests/OfficialDraft201909Test.php	OfficialDraft201909Test::testOptional	ported	crates/json-schema/tests/official_draft201909_test.rs::testOptional
+tests/OfficialDraft201909Test.php	OfficialDraft201909Test::testSelf	ported	crates/json-schema/tests/official_draft201909_test.rs::testSelf
+tests/OfficialDraft202012Test.php	OfficialDraft202012Test::testBasic	ported	crates/json-schema/tests/official_draft202012_test.rs::testBasic
+tests/OfficialDraft202012Test.php	OfficialDraft202012Test::testOptional	ported	crates/json-schema/tests/official_draft202012_test.rs::testOptional
+tests/OfficialDraft202012Test.php	OfficialDraft202012Test::testSelf	ported	crates/json-schema/tests/official_draft202012_test.rs::testSelf
+tests/OfficialDraft6Test.php	OfficialDraft6Test::testBasic	ported	crates/json-schema/tests/official_draft6_test.rs::testBasic
+tests/OfficialDraft6Test.php	OfficialDraft6Test::testOptional	ported	crates/json-schema/tests/official_draft6_test.rs::testOptional
+tests/OfficialDraft6Test.php	OfficialDraft6Test::testSelf	ported	crates/json-schema/tests/official_draft6_test.rs::testSelf
+tests/OfficialDraft7Test.php	OfficialDraft7Test::testBasic	ported	crates/json-schema/tests/official_draft7_test.rs::testBasic
+tests/OfficialDraft7Test.php	OfficialDraft7Test::testOptional	ported	crates/json-schema/tests/official_draft7_test.rs::testOptional
+tests/OfficialDraft7Test.php	OfficialDraft7Test::testSelf	ported	crates/json-schema/tests/official_draft7_test.rs::testSelf
+tests/PragmaTest.php	PragmaTest::testValidations	ported	crates/json-schema/tests/pragma_test.rs::testValidations
+tests/RefTest.php	RefTest::testValidations	ported	crates/json-schema/tests/ref_test.rs::testValidations
+tests/SlotTest.php	SlotTest::testValidations	ported	crates/json-schema/tests/slot_test.rs::testValidations
+tests/StringTypeTest.php	StringTypeTest::testValidations	ported	crates/json-schema/tests/string_type_test.rs::testValidations
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testDraftRefusesTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testDraftRefusesTrailingNewline
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testFormatFunctionsRefuseTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testFormatFunctionsRefuseTrailingNewline
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testFormatRefusesTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testFormatRefusesTrailingNewline
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testIdnEmailRefusesTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testIdnEmailRefusesTrailingNewline
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testParseRefusesTrailingNewlineAfterFragment	ported	crates/json-schema/tests/trailing_newline_test.rs::testParseRefusesTrailingNewlineAfterFragment
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testRelativePointerFormatRefusesTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testRelativePointerFormatRefusesTrailingNewline
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testRelativePointerRefusesTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testRelativePointerRefusesTrailingNewline
+tests/TrailingNewlineTest.php	TrailingNewlineTest::testShiftRefusesIndexWithTrailingNewline	ported	crates/json-schema/tests/trailing_newline_test.rs::testShiftRefusesIndexWithTrailingNewline

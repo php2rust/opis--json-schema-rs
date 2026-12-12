@@ -1,0 +1,30 @@
+[package]
+name = "opis-json-schema"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Port of opis/json-schema"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+idna = { workspace = true }
+idna_adapter = { workspace = true }
+num-bigint = { workspace = true }
+opis-string = { workspace = true }
+opis-uri = { workspace = true }
+php-pcre = { workspace = true }
+php-value = { workspace = true }
+php-date = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
