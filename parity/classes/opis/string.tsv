@@ -1,0 +1,9 @@
+# opis/string at 56523d2610f4bf77b7400644b4cadf578b157a11: upstream file	classes	code lines	status	rust files
+res/ascii.php	-	750	ported	crates/string/src/unicode_string.rs
+res/fold.php	-	1416	ported	crates/string/src/unicode_string.rs
+res/lower.php	-	1395	ported	crates/string/src/unicode_string.rs
+res/upper.php	-	1412	ported	crates/string/src/unicode_string.rs
+src/Exception/InvalidCodePointException.php	InvalidCodePointException	15	ported	crates/string/src/exception.rs
+src/Exception/InvalidStringException.php	InvalidStringException	21	ported	crates/string/src/exception.rs
+src/Exception/UnicodeException.php	UnicodeException	5	ported	crates/string/src/exception.rs
+src/UnicodeString.php	UnicodeString	1057	ported	crates/string/src/unicode_string.rs

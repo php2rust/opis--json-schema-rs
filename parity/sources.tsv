@@ -1,0 +1,17 @@
+# rust file	package	upstream path	reference
+crates/string/src/exception.rs	opis/string	src/Exception/UnicodeException.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/exception.rs	opis/string	src/Exception/InvalidStringException.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/exception.rs	opis/string	src/Exception/InvalidCodePointException.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	src/UnicodeString.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/ascii.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/fold.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/lower.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/src/unicode_string.rs	opis/string	res/upper.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/string/tests/unicode_string_test.rs	opis/string	tests/UnicodeStringTest.php	56523d2610f4bf77b7400644b4cadf578b157a11
+crates/uri/src/punycode.rs	opis/uri	src/Punycode.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47
+crates/uri/src/punycode.rs	opis/uri	src/PunycodeException.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47
+crates/uri/src/uri.rs	opis/uri	src/Uri.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47
+crates/uri/src/uri_template.rs	opis/uri	src/UriTemplate.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47
+crates/uri/tests/punycode_test.rs	opis/uri	tests/PunycodeTest.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47
+crates/uri/tests/uri_merge_test.rs	opis/uri	tests/UriMergeTest.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47
+crates/uri/tests/uri_template_test.rs	opis/uri	tests/UriTemplateTest.php	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47

@@ -1,0 +1,6 @@
+# opis/uri at d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47: upstream file	classes	code lines	status	rust files
+autoload.php	-	21	n/a: Composer class loader; Rust modules need none	
+src/Punycode.php	Punycode	199	ported	crates/uri/src/punycode.rs
+src/PunycodeException.php	PunycodeException	5	ported	crates/uri/src/punycode.rs
+src/Uri.php	Uri	626	ported	crates/uri/src/uri.rs
+src/UriTemplate.php	UriTemplate	415	ported	crates/uri/src/uri_template.rs

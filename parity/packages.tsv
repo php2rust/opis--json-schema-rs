@@ -1,0 +1,7 @@
+# Upstream packages: opis/json-schema at the Packagist release symfony's
+# tests install, and the releases of its dependencies Composer picks.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+opis/json-schema	2.6.3	fa37275e1604aee00d2868a22c432302e4455751	https://github.com/opis/json-schema.git
+opis/string	2.2.0	56523d2610f4bf77b7400644b4cadf578b157a11	https://github.com/opis/string.git
+opis/uri	1.2.0	d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47	https://github.com/opis/uri.git

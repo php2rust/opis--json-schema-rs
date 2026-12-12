@@ -1,0 +1,29 @@
+# opis-string
+
+A Rust port of [opis/string](https://github.com/opis/string) 2.2.0
+(`parity/packages.tsv`). opis/uri and opis/json-schema use it.
+
+## Contract
+
+What is ported and checked against PHP 8.4 (the upstream tests, and
+19,948 answers recorded with `scripts/record.sh string unicode_string`:
+generated strings, offsets, lengths and case flags for each method, and
+every code point of the case maps through each mode):
+
+| Upstream | Rust | Notes |
+| --- | --- | --- |
+| `UnicodeString` | `UnicodeString` | A text argument (`string\|self\|int[]\|string[]`) is a `Text`. Methods that read a PHP string return `Err` where PHP throws on bad UTF-8. `$str($i)`, `$str[$i]`, `isset()`, `$str[$i] = $v` and `unset()` are `invoke()`, `offset_get()`, `offset_exists()`, `offset_set()` and `offset_unset()`. `__toString()` is `Display`. |
+| `KEEP_CASE`, `LOWER_CASE`, `UPPER_CASE`, `FOLD_CASE`, `ASCII_CONV`; `INVALID_*` | `Mode`, `Invalid` | |
+| `res/*.php` | `res/*.tsv` | The same pairs, as text (`scripts/string_maps.py` writes them; `--check` compares). |
+| `Exception\UnicodeException`, `InvalidStringException`, `InvalidCodePointException` | `UnicodeError` | One variant per class. `OutOfBoundsException` and `RuntimeException` from array access are `AccessError`. |
+
+`from($string, $encoding)` converts a non-UTF-8 encoding with
+[`encoding_rs`](https://docs.rs/encoding_rs) (WHATWG labels) where PHP
+calls `iconv()`: an encoding `encoding_rs` does not know gives the same
+`UnicodeException` as an encoding `iconv()` does not know.
+
+Not ported: `__serialize()` / `__unserialize()` (no PHP serialization in
+this port).
+
+Upstream quirk kept: `fromCodePoints()` checks `is_int($codes)` (the
+array), so it throws `InvalidCodePointException` for any non-empty list.
