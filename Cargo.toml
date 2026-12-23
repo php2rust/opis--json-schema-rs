@@ -6,15 +6,16 @@ members = [
 ]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, at the commit
-# symfony--symfony-rs uses (its YAML loader tests depend on these crates).
-# The aliases keep `php_value::` and `php_pcre::` in code. To work on
-# several repositories, override a git source with a local path in an
-# uncommitted .cargo/config.toml.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The aliases keep
+# `php_value::` and `php_pcre::` in code. To work on several repositories,
+# override a git source with a local path in an uncommitted
+# .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # This repository's own crates.
 opis-string = { path = "crates/string" }
 opis-uri = { path = "crates/uri" }
