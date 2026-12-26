@@ -12,8 +12,8 @@
     reason = "upstream's error messages are templates with {name} placeholders"
 )]
 
-use php_value::array::PhpArray;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::Value;
 
 use super::{
     SubSchema, add_evaluated_from_array_object, args, create_array_object, error, int_list,

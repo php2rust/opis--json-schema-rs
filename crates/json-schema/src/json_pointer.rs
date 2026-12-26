@@ -6,12 +6,12 @@
 use std::fmt;
 use std::sync::LazyLock;
 
-use php_pcre::Pcre;
-use php_value::array::Key;
-use php_value::numeric;
-use php_value::string::PhpString;
-use php_value::url::{rawurldecode, rawurlencode};
-use php_value::value::Value;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::array::Key;
+use php2rs_compatibility_tools::value::numeric;
+use php2rs_compatibility_tools::value::string::PhpString;
+use php2rs_compatibility_tools::value::url::{rawurldecode, rawurlencode};
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::php;
 

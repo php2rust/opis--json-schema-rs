@@ -23,13 +23,12 @@
 
 use std::sync::{Arc, OnceLock};
 
-use php_value::array::PhpArray;
-use php_value::json;
-use php_value::string::PhpString;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::json;
+use php2rs_compatibility_tools::value::string::PhpString;
+use php2rs_compatibility_tools::value::value::Value;
 
 use super::{SubSchema, args, error, invalid_data};
-use crate::errors::ValidationError;
 use crate::exceptions::{SchemaException, UnresolvedKind};
 use crate::json_pointer::JsonPointer;
 use crate::resolvers::{
@@ -186,19 +185,19 @@ fn pattern(
     regex: &[u8],
     context: &mut ValidationContext,
     schema: &SchemaRef,
-) -> Option<ValidationError> {
+) -> Validation {
     let data = php::string_of(&context.current_data());
-    if php::preg_match(regex, data.as_bytes()).unwrap_or(false) {
-        return None;
+    if php::preg_match(regex, data.as_bytes())? {
+        return Ok(None);
     }
-    Some(error(
+    Ok(Some(error(
         schema,
         context,
         "pattern",
         "The string should match pattern: {pattern}",
         args([("pattern", Value::String(PhpString::from(pattern)))]),
         Vec::new(),
-    ))
+    )))
 }
 
 /// `PatternKeyword`.
@@ -220,7 +219,7 @@ impl PatternKeyword {
 
 impl Keyword for PatternKeyword {
     fn validate(&self, context: &mut ValidationContext, schema: &SchemaRef) -> Validation {
-        Ok(pattern(&self.pattern, &self.regex, context, schema))
+        pattern(&self.pattern, &self.regex, context, schema)
     }
 }
 
@@ -245,7 +244,7 @@ impl Keyword for PatternDataKeyword {
         {
             Some(Value::String(p)) if helper::is_valid_pattern(p.as_bytes()) => {
                 let regex = helper::pattern_to_regex(p.as_bytes());
-                Ok(pattern(p.as_bytes(), &regex, context, schema))
+                pattern(p.as_bytes(), &regex, context, schema)
             }
             _ => Ok(Some(invalid_data(schema, context, "pattern", &self.value))),
         }

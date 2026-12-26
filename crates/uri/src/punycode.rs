@@ -7,7 +7,7 @@
 use std::error::Error;
 use std::fmt;
 
-use opis_string::{Invalid, Mode, UnicodeError, UnicodeString};
+use php2rs_opis_string::{Invalid, Mode, UnicodeError, UnicodeString};
 
 const BASE: i64 = 36;
 const TMIN: i64 = 1;

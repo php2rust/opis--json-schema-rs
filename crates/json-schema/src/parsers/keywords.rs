@@ -55,9 +55,9 @@
 use std::cmp;
 use std::sync::{Arc, OnceLock};
 
-use opis_uri::UriTemplate;
-use php_value::array::{Key, PhpArray};
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_uri::UriTemplate;
 
 use super::{
     KeywordParser, ParseResult, SchemaParser, Shared, TYPE_AFTER, TYPE_AFTER_REF, TYPE_APPEND,

@@ -8,8 +8,8 @@
 
 use std::{error, fmt};
 
-use php_value::array::PhpArray;
-use php_value::value::Thrown;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::Thrown;
 
 use crate::exceptions;
 use crate::info::DataInfo;

@@ -1,0 +1,29 @@
+This repository is a Rust port of opis/json-schema, opis/string and opis/uri.
+Their NOTICE files follow.
+
+== opis/json-schema NOTICE ==
+Opis Json Schema
+Copyright 2018-2021 Zindex Software
+
+This product includes software developed at
+Zindex Software (http://zindex.software).
+
+This software was originally developed by Marius Sarca and Sorin Sarca
+(Copyright 2017-2018). The copyright info was changed with the permission
+of the original authors.
+
+== opis/string NOTICE ==
+Opis String
+Copyright 2018-2021 Zindex Software
+
+This product includes software developed at
+Zindex Software (http://zindex.software).
+
+This software was originally developed by Marius Sarca and Sorin Sarca
+(Copyright 2016-2018). The copyright info was changed with the permission
+of the original authors.
+
+== opis/uri ==
+opis/uri carries no NOTICE file. Its source files say:
+Copyright 2021 Zindex Software
+licensed under the Apache License, Version 2.0 (LICENSE).

@@ -10,9 +10,9 @@
 
 use std::sync::{Arc, LazyLock, RwLock};
 
-use php_pcre::Pcre;
-use php_value::array::PhpArray;
-use php_value::value::Value;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::Value;
 
 use super::{
     Draft, KeywordParser, Shared, TYPE_AFTER, TYPE_AFTER_REF, TYPE_APPEND, TYPE_BEFORE,

@@ -10,13 +10,13 @@
 
 use std::fs;
 
-use opis_json_schema::error_formatter::{ErrorFormatter, Multiple, OutputMode};
-use opis_json_schema::{ValidationError, Validator, helper};
-use php_value::array::{Key, PhpArray};
-use php_value::compare;
-use php_value::object::StdClass;
-use php_value::ops::to_int;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::compare;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::ops::to_int;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_json_schema::error_formatter::{ErrorFormatter, Multiple, OutputMode};
+use php2rs_opis_json_schema::{ValidationError, Validator, helper};
 
 use crate::common;
 

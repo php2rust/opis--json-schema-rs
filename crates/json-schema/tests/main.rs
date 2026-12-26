@@ -10,6 +10,7 @@ mod common;
 mod data_test;
 mod error_formatter_test;
 mod filters_test;
+mod generated_recorded_test;
 mod helper_test;
 mod integer_type_test;
 mod mapper_test;

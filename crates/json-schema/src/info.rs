@@ -5,8 +5,8 @@
 //! Upstream: opis/json-schema src/Info/DataInfo.php
 //! Upstream: opis/json-schema src/Info/SchemaInfo.php
 
-use php_value::array::Key;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::Key;
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::uri::Uri;
 

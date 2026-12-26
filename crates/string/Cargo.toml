@@ -1,10 +1,17 @@
 [package]
-name = "opis-string"
-version = "0.1.0"
+name = "php2rs-opis-string"
+# This crate's own version, then the version of opis/string it ports.
+version = "0.1.0+2.2.0"
 edition = "2024"
 license = "Apache-2.0"
+# Not published before the owner's decision.
 publish = false
-description = "Port of opis/string"
+description = "Port of opis/string to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/opis--json-schema-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "opis", "string", "unicode"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
 

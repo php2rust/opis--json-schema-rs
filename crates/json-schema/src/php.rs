@@ -9,13 +9,28 @@ use std::cmp::Ordering;
 use std::iter;
 
 use num_bigint::BigInt;
-use php_pcre::Pcre;
-use php_value::array::{Key, PhpArray};
-use php_value::object::StdClass;
-use php_value::ops::{compare, to_string};
-use php_value::string::PhpString;
-use php_value::value::Value;
-use php_value::{compare, json};
+use php2rs_compatibility_tools::regex::{Pcre, PcreError};
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::numeric::round;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::ops::{compare, to_string};
+use php2rs_compatibility_tools::value::string::PhpString;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_compatibility_tools::value::{compare, json};
+
+use crate::exceptions::Error;
+
+/// The stack that must be free before a nested schema is read or validated.
+const RED_ZONE: usize = 128 * 1024;
+
+/// The size of a new stack segment.
+const SEGMENT: usize = 2 * 1024 * 1024;
+
+/// Calls a function that can recurse, on a new stack segment when the
+/// thread's stack is almost full (PHP keeps its calls on the heap).
+pub fn with_stack<R>(call: impl FnOnce() -> R) -> R {
+    stacker::maybe_grow(RED_ZONE, SEGMENT, call)
+}
 
 /// `is_object($value)`.
 pub const fn is_object(value: &Value) -> bool {
@@ -117,11 +132,14 @@ pub fn json_decode(json: &[u8]) -> Option<Value> {
     json::decode_object(json, 512, false).ok()
 }
 
-/// `preg_match($pattern, $subject)`: `None` where PHP returns `false`
-/// (a pattern that does not compile, or a match error).
-pub fn preg_match(pattern: &[u8], subject: &[u8]) -> Option<bool> {
-    let regex = Pcre::new(pattern).ok()?;
-    regex.is_match(subject).ok()
+/// `(bool) preg_match($pattern, $subject)`. A pattern that PHP compiles
+/// but the port does not translate is an error, not a missing match.
+pub fn preg_match(pattern: &[u8], subject: &[u8]) -> Result<bool, Error> {
+    match Pcre::new(pattern) {
+        Ok(regex) => Ok(regex.is_match(subject).unwrap_or(false)),
+        Err(PcreError::Compile(_)) => Ok(false),
+        Err(e @ PcreError::Unsupported(_)) => Err(Error::Runtime(e.to_string())),
+    }
 }
 
 /// `preg_match($pattern, $subject, $m)`: the groups (`""` for a group
@@ -142,52 +160,9 @@ pub fn preg_match_groups(pattern: &Pcre, subject: &[u8]) -> Option<Vec<Vec<u8>>>
     )
 }
 
-/// `10 ** $power` as PHP's `php_intpow10()`.
-fn pow10(power: i32) -> f64 {
-    10_f64.powi(power)
-}
-
-/// `round($value, $places)` (`PHP_ROUND_HALF_UP`).
-pub fn round(value: f64, places: i32) -> f64 {
-    if !value.is_finite() || value == 0.0 {
-        return value;
-    }
-    let exponent = pow10(places.abs());
-    let scaled = if places > 0 {
-        value * exponent
-    } else {
-        value / exponent
-    };
-    let truncated = if value >= 0.0 {
-        scaled.floor()
-    } else {
-        scaled.ceil()
-    };
-    let back = if places > 0 {
-        truncated / exponent
-    } else {
-        truncated * exponent
-    };
-    #[expect(clippy::float_cmp, reason = "PHP checks for an exact value")]
-    if back == value {
-        return value;
-    }
-    let rounded = if scaled >= 0.0 {
-        (scaled + 0.5).floor()
-    } else {
-        (scaled - 0.5).ceil()
-    };
-    let result = if places > 0 {
-        rounded / exponent
-    } else {
-        rounded * exponent
-    };
-    if result.is_finite() { result } else { value }
-}
-
 /// `number_format($value, $decimals, '.', '')`.
 pub fn number_format(value: f64, decimals: u8) -> String {
-    let rounded = round(value, i32::from(decimals));
+    let rounded = round(value, i64::from(decimals));
     let text = format!("{rounded:.prec$}", prec = usize::from(decimals));
     if rounded == 0.0 && text.starts_with('-') {
         text[1..].to_owned()

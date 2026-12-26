@@ -19,10 +19,10 @@
 
 use std::sync::Arc;
 
-use opis_string::UnicodeString;
-use php_value::array::{Key, PhpArray};
-use php_value::value;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::value;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_string::UnicodeString;
 
 use crate::exceptions::Error;
 use crate::info::DataInfo;
@@ -121,7 +121,14 @@ impl Frame {
 pub struct ValidationContext {
     loader: Arc<SchemaLoader>,
     frames: Vec<Frame>,
+    /// How many schemas are being validated inside each other.
+    depth: usize,
 }
+
+/// The most schemas that can be validated inside each other. Only a schema
+/// that refers to itself for the same data gets there; PHP then uses all
+/// the memory that it is allowed and stops the program.
+const MAX_DEPTH: usize = 10_000;
 
 /// `array_unique()` (first occurrence kept, compared as strings).
 fn unique_keys(list: Vec<Key>) -> Vec<Key> {
@@ -171,6 +178,7 @@ impl ValidationContext {
         let mut context = Self {
             loader,
             frames: Vec::new(),
+            depth: 0,
         };
         let mut frame = Frame::new(data, sender, globals, max_errors, stop_at_first_error);
         if let Some(slots) = slots.filter(|s| !s.is_empty()) {
@@ -178,6 +186,20 @@ impl ValidationContext {
         }
         context.frames.push(frame);
         Ok(context)
+    }
+
+    /// Validates a schema inside the current one, on a new stack segment
+    /// when the thread's stack is almost full.
+    pub(crate) fn nested(&mut self, validate: impl FnOnce(&mut Self) -> Validation) -> Validation {
+        if self.depth >= MAX_DEPTH {
+            return Err(Error::Runtime(
+                "Too many nested schemas: a schema refers to itself without end".to_owned(),
+            ));
+        }
+        self.depth += 1;
+        let result = php::with_stack(|| validate(self));
+        self.depth -= 1;
+        result
     }
 
     fn top(&self) -> &Frame {

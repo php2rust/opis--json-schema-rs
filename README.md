@@ -26,9 +26,13 @@ recorded in `parity/packages.tsv`; the current scope is in each crate README:
 
 | Package | Crate |
 | --- | --- |
-| opis/string | [`opis-string`](crates/string/README.md) |
-| opis/uri | [`opis-uri`](crates/uri/README.md) |
-| opis/json-schema | [`opis-json-schema`](crates/json-schema/README.md) |
+| opis/string | [`php2rs-opis-string`](crates/string/README.md) |
+| opis/uri | [`php2rs-opis-uri`](crates/uri/README.md) |
+| opis/json-schema | [`php2rs-opis-json-schema`](crates/json-schema/README.md) |
+
+The known differences from PHP are in [docs/differences.md](docs/differences.md).
+The old names (`opis-string`, `opis-uri`, `opis-json-schema`) forward to these
+crates (`old-names/`).
 
 The YAML loader tests of symfony/validator, symfony/routing and
 symfony/dependency-injection (in symfony--symfony-rs) check their schema

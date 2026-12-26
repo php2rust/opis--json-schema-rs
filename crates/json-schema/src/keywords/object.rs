@@ -32,8 +32,8 @@
 use std::fmt;
 use std::sync::Arc;
 
-use php_value::array::Key;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::Key;
+use php2rs_compatibility_tools::value::value::Value;
 
 use super::{
     SubSchema, add_evaluated_from_array_object, args, create_array_object, error, invalid_data,
@@ -666,6 +666,10 @@ impl Keyword for PatternPropertiesKeyword {
         let Some(props) = context.get_object_properties().filter(|p| !p.is_empty()) else {
             return Ok(None);
         };
+        for (pattern, _) in &self.value {
+            // An error here, because matched_properties() cannot give one.
+            php::preg_match(&helper::pattern_to_regex(&pattern.bytes()), b"")?;
+        }
         let mut checked = Vec::new();
         for (index, (pattern, sub)) in self.value.iter().enumerate() {
             let list = Self::matched_properties(pattern, &props, &mut checked);

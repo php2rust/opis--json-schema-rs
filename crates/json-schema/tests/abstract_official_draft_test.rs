@@ -9,8 +9,8 @@
 
 use std::fs;
 
-use opis_json_schema::{Error, StopAt, Validator, uri};
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_json_schema::{Error, StopAt, Validator, uri};
 
 use crate::common;
 

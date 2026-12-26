@@ -10,10 +10,10 @@
 
 use std::sync::Arc;
 
-use opis_json_schema::errors::CallableError;
-use php_value::array::PhpArray;
-use php_value::ops::{to_float, to_int};
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::ops::{to_float, to_int};
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_json_schema::errors::CallableError;
 
 use crate::common;
 

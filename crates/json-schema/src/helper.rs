@@ -5,10 +5,11 @@
 
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 
-use php_pcre::{Pcre, PcreError};
-use php_value::array::{Key, PhpArray};
-use php_value::ops;
-use php_value::value::Value;
+use php2rs_compatibility_tools::regex::{Pcre, PcreError};
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::numeric::round;
+use php2rs_compatibility_tools::value::ops;
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::php;
 
@@ -251,8 +252,8 @@ pub fn clone_value(value: &Value) -> Value {
 }
 
 /// `Helper::isValidPattern($pattern)`. A pattern that PHP accepts but
-/// php-pcre does not translate (recursion, verbs, POSIX classes under
-/// `/u`, ...) counts as valid, as PHP compiles it.
+/// the `regex` module does not translate (recursion, conditionals, verbs,
+/// ...) counts as valid, as PHP compiles it.
 pub fn is_valid_pattern(pattern: &[u8]) -> bool {
     if pattern.windows(2).any(|w| w == b"\\Z") {
         return false;
@@ -309,7 +310,7 @@ pub fn to_json(data: &Value) -> Value {
     reason = "PHP rounds the product before the subtraction (no fused multiply-add)"
 )]
 fn approximately_multiple(number: f64, divisor: f64, scale: u8) -> bool {
-    (number - php::round(number / divisor, 0) * divisor).abs() < 10_f64.powi(-i32::from(scale))
+    (number - round(number / divisor, 0) * divisor).abs() < 10_f64.powi(-i32::from(scale))
 }
 
 /// `number_format(abs($value), $scale, '.', '')`: an integer keeps all

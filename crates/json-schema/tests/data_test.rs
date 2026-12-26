@@ -4,8 +4,8 @@
     reason = "test names follow the upstream PHPUnit methods"
 )]
 
-use php_value::array::PhpArray;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::common;
 

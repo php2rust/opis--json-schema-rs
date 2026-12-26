@@ -22,8 +22,8 @@ use std::any::Any;
 use std::fmt;
 use std::sync::Arc;
 
-use php_value::array::{Key, PhpArray};
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::errors::{CallableError, ValidationError};
 use crate::exceptions::Error;
@@ -62,7 +62,7 @@ pub trait SchemaValidate {
 
 impl SchemaValidate for SchemaRef {
     fn validate(&self, context: &mut ValidationContext) -> Validation {
-        self.validate_as(self, context)
+        context.nested(|context| self.validate_as(self, context))
     }
 }
 

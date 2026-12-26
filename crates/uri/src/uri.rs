@@ -12,14 +12,14 @@ use std::collections::HashMap;
 use std::fmt::{self, Write as _};
 use std::sync::{LazyLock, RwLock};
 
-use opis_string::{UnicodeError, UnicodeString};
-use php_pcre::Pcre;
-use php_value::array::{Key, PhpArray};
-use php_value::net;
-use php_value::ops::compare;
-use php_value::string::PhpString;
-use php_value::url::{rawurldecode, rawurlencode};
-use php_value::value::Value;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::net;
+use php2rs_compatibility_tools::value::ops::compare;
+use php2rs_compatibility_tools::value::string::PhpString;
+use php2rs_compatibility_tools::value::url::{rawurldecode, rawurlencode};
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_string::{UnicodeError, UnicodeString};
 
 use crate::php::{group, int_of_digits, preg_match};
 
@@ -925,7 +925,7 @@ static KNOWN_PORTS: LazyLock<RwLock<HashMap<String, i64>>> = LazyLock::new(|| {
 });
 
 /// `filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 or _IPV6) !==
-/// false` (php-value's `filter_var()` leaves this filter to
+/// false` (`php2rs_compatibility_tools::value`'s `filter_var()` leaves this filter to
 /// `net::validate_ip`).
 fn is_ip(ip: &[u8], family: Family) -> bool {
     net::validate_ip(ip, family == Family::V4, family == Family::V6)

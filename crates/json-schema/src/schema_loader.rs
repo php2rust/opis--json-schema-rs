@@ -15,8 +15,8 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, RwLock};
 
-use php_value::array::Key;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::Key;
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::exceptions::{Error, SchemaException};
 use crate::info::SchemaInfo;
@@ -422,15 +422,17 @@ impl SchemaLoader {
                 Ok(())
             }
             Value::Array(_) => self.handle_array(value, base, root, path, draft, pointer),
-            Value::Object(_) => self.handle_object(
-                value,
-                None,
-                base.cloned(),
-                root.cloned(),
-                path,
-                draft,
-                pointer,
-            ),
+            Value::Object(_) => php::with_stack(|| {
+                self.handle_object(
+                    value,
+                    None,
+                    base.cloned(),
+                    root.cloned(),
+                    path,
+                    draft,
+                    pointer,
+                )
+            }),
             _ => Ok(()),
         }
     }
@@ -511,12 +513,10 @@ impl SchemaLoader {
         };
 
         for (key, value) in php::object_vars(data).iter() {
-            let Key::Str(name) = key else {
-                continue;
-            };
+            // A property name is a string for `foreach`, also "1".
             let mut sub_path = path.to_vec();
             sub_path.push(key.clone());
-            let sub_pointer = format!("{pointer}/{}", json_pointer::encode_path(name.as_bytes()));
+            let sub_pointer = format!("{pointer}/{}", json_pointer::encode_path(&key.bytes()));
             self.handle_value(
                 value,
                 base.as_ref(),

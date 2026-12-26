@@ -16,10 +16,10 @@ use std::sync::LazyLock;
 use idna::punycode;
 use idna::uts46::{AsciiDenyList, DnsLength, Hyphens, Uts46, verify_dns_length};
 use idna_adapter::{Adapter, RTL_MASK};
-use opis_uri::UriTemplate;
-use php_pcre::Pcre;
-use php_value::net::validate_ip;
-use php_value::value::Thrown;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::net::validate_ip;
+use php2rs_compatibility_tools::value::value::Thrown;
+use php2rs_opis_uri::UriTemplate;
 
 use crate::php;
 use crate::uri::{self, Uri};
@@ -188,27 +188,53 @@ pub fn idn_to_ascii(value: &[u8]) -> Option<String> {
         .to_ascii(
             mapped.as_bytes(),
             AsciiDenyList::EMPTY,
-            Hyphens::Check,
+            Hyphens::CheckFirstLast,
             DnsLength::VerifyAllowRootDot,
         )
         .ok()
         .map(Cow::into_owned)
         .or_else(|| to_ascii_without_bidi(&mapped))
+        .filter(|domain| {
+            // ICU reads the ASCII labels at the start first. It removes the
+            // joiners and the ignored characters after that, so a last label
+            // that has only these is empty.
+            let rest = text.trim_start_matches(|c: char| c.is_ascii());
+            let start = text.strip_suffix(rest).unwrap_or_default();
+            rest.is_empty()
+                || !domain.ends_with('.')
+                || !start.ends_with('.')
+                || start
+                    .to_ascii_lowercase()
+                    .split('.')
+                    .any(|l| l.starts_with("xn--"))
+                || rest.contains(['.', '\u{3002}', '\u{FF0E}', '\u{FF61}'])
+        })
+        .filter(|domain| !domain.split('.').any(has_hyphens_3_4))
 }
 
-/// UTS #46 `ToASCII` (nontransitional, `CheckHyphens`, no STD3 rules,
-/// `VerifyDnsLength` with a root dot) without the bidi rule, for a domain
-/// with right-to-left characters (`None` for any other domain: the
-/// `idna` crate's answer stands).
+/// `UIDNA_ERROR_HYPHEN_3_4`: hyphens as the third and the fourth UTF-16
+/// unit of a label, as ICU counts them.
+fn has_hyphens_3_4(label: &str) -> bool {
+    let decoded = label
+        .strip_prefix("xn--")
+        .and_then(punycode::decode_to_string);
+    let mut units = decoded.as_deref().unwrap_or(label).encode_utf16().skip(2);
+    let hyphen = Some(u16::from(b'-'));
+    units.next() == hyphen && units.next() == hyphen
+}
+
+/// UTS #46 `ToASCII` (nontransitional, no hyphen at the start or the end
+/// of a label, no STD3 rules, `VerifyDnsLength` with a root dot) without
+/// the bidi rule, for a domain with right-to-left characters (`None` for
+/// any other domain: the `idna` crate's answer stands).
 fn to_ascii_without_bidi(text: &str) -> Option<String> {
     let adapter = Adapter::new();
     let mapped: String = adapter.map_normalize(text.chars()).collect();
-    if !mapped
-        .chars()
-        .any(|c| RTL_MASK.intersects(adapter.bidi_class(c).to_mask()))
-    {
-        return None;
-    }
+    let right_to_left = |text: &str| {
+        text.chars()
+            .any(|c| RTL_MASK.intersects(adapter.bidi_class(c).to_mask()))
+    };
+    let mut is_bidi = right_to_left(&mapped);
     let mut labels = Vec::new();
     for label in mapped.split('.') {
         if label.contains('\u{FFFD}') {
@@ -229,20 +255,17 @@ fn to_ascii_without_bidi(text: &str) -> Option<String> {
                 format!("xn--{}", punycode::encode_str(label)?),
             ),
         };
-        let chars: Vec<char> = unicode.chars().collect();
-        if unicode.starts_with('-')
-            || unicode.ends_with('-')
-            || chars.get(2..4) == Some(&['-', '-'][..])
-        {
+        if unicode.starts_with('-') || unicode.ends_with('-') {
             return None;
         }
-        if chars.first().is_some_and(|&c| adapter.is_mark(c)) {
+        if unicode.chars().next().is_some_and(|c| adapter.is_mark(c)) {
             return None;
         }
+        is_bidi |= right_to_left(&unicode);
         labels.push(ascii);
     }
     let domain = labels.join(".");
-    verify_dns_length(&domain, true).then_some(domain)
+    (is_bidi && verify_dns_length(&domain, true)).then_some(domain)
 }
 
 /// `IriFormats::idnHostname($value)`: an empty value throws, as

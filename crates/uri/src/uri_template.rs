@@ -5,7 +5,7 @@
 //! `(*SKIP)(*FAIL)` verbs; neither translates to the regex crates, so
 //! both are matched by hand here, with the same results.
 //!
-//! The variables are PHP values ([`php_value::value::Value`]): a list is
+//! The variables are PHP values ([`php2rs_compatibility_tools::value::value::Value`]): a list is
 //! a list, any other array an object, as in `prepareVars()`.
 //!
 //! Upstream: opis/uri src/UriTemplate.php
@@ -14,12 +14,12 @@ use std::error::Error;
 use std::fmt;
 use std::sync::OnceLock;
 
-use opis_string::{Mode, UnicodeError, UnicodeString};
-use php_value::array::{Key, PhpArray};
-use php_value::ops::to_string;
-use php_value::string::PhpString;
-use php_value::url::rawurlencode;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::ops::to_string;
+use php2rs_compatibility_tools::value::string::PhpString;
+use php2rs_compatibility_tools::value::url::rawurlencode;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_string::{Mode, UnicodeError, UnicodeString};
 
 /// An error `resolve()` raises: a value PHP cannot pass or cast to a
 /// string, or a prefix of a value that is not UTF-8.

@@ -3,22 +3,23 @@ members = [
     "crates/json-schema",
     "crates/string",
     "crates/uri",
+    # The old names, forwarding to the crates above.
+    "old-names/opis-string",
+    "old-names/opis-uri",
+    "old-names/opis-json-schema",
 ]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
 # repositories name each other by `branch = "main"`, so a build has one copy
-# of each crate; Cargo.lock records the commits. The aliases keep
-# `php_value::` and `php_pcre::` in code. To work on several repositories,
-# override a git source with a local path in an uncommitted
+# of each crate; Cargo.lock records the commits. To work on several
+# repositories, override a git source with a local path in an uncommitted
 # .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # This repository's own crates.
-opis-string = { path = "crates/string" }
-opis-uri = { path = "crates/uri" }
+php2rs-opis-string = { version = "0.1.0", path = "crates/string" }
+php2rs-opis-uri = { version = "0.1.0", path = "crates/uri" }
 # bcmath's arbitrary precision decimals (Helper::isMultipleOf()).
 num-bigint = "0.4.6"
 # idn_to_ascii() (UTS #46), for the idn-hostname and idn-email formats.
@@ -28,7 +29,7 @@ rstest = { version = "0.28.0", default-features = false }
 serde_json = "1.0.154"
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
-# symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
+# symfony-rs and php2rs-compatibility-tools, plus the Google Rust style
 # guide's lints (https://google.github.io/styleguide/rustguide.html) shared
 # with php2rust.io-api; `#section` names the guide section.
 [workspace.lints.rust]
