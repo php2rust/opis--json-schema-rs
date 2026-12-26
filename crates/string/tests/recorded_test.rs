@@ -3,7 +3,7 @@
 //!
 //! Upstream: none
 
-use opis_string::{Mode, UnicodeString};
+use php2rs_opis_string::{Mode, UnicodeString};
 use serde_json::{Value, json};
 
 fn mode(value: &Value) -> Mode {
@@ -24,7 +24,9 @@ fn answer(method: &str, string: &str, args: &[Value]) -> Value {
     let text = |i: usize| args[i].as_str().unwrap_or_default().to_owned();
     let int = |i: usize| args[i].as_i64().unwrap_or_default();
     let flag = |i: usize| args[i].as_bool().unwrap_or_default();
-    let s = |r: Result<UnicodeString, opis_string::UnicodeError>| r.map(|w| json!(w.to_string()));
+    let s = |r: Result<UnicodeString, php2rs_opis_string::UnicodeError>| {
+        r.map(|w| json!(w.to_string()))
+    };
     let result = match method {
         "compareTo" => w.compare_to(&text(0), flag(1)).map(|v| json!(v)),
         "startsWith" => w.starts_with(&text(0), flag(1)).map(|v| json!(v)),

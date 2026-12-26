@@ -4,10 +4,10 @@
     reason = "test names follow the upstream PHPUnit methods"
 )]
 
-use opis_uri::UriTemplate;
-use php_value::array::PhpArray;
-use php_value::json::decode_assoc;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::json::decode_assoc;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_uri::UriTemplate;
 use rstest::rstest;
 
 /// `json_decode($json, true)`: the variables as a PHP array.

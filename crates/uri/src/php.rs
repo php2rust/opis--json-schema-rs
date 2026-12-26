@@ -3,7 +3,7 @@
 //!
 //! Upstream: none
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 /// `preg_match($pattern, $subject, $matches)`: `None` without a match
 /// (or when the pattern cannot run), else `$matches` by group number.

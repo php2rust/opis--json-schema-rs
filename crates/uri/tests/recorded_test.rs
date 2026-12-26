@@ -3,11 +3,11 @@
 //!
 //! Upstream: none
 
-use opis_uri::uri::patterns_compile;
-use opis_uri::{Components, Punycode, Uri, UriTemplate};
-use php_value::array::{Key, PhpArray};
-use php_value::json::decode_assoc;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::json::decode_assoc;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_uri::uri::patterns_compile;
+use php2rs_opis_uri::{Components, Punycode, Uri, UriTemplate};
 use serde_json::{Map, Value as Json, json};
 
 fn bytes_json(bytes: &[u8]) -> Json {

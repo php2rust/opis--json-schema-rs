@@ -1,4 +1,4 @@
-# opis-string
+# php2rs-opis-string
 
 A Rust port of [opis/string](https://github.com/opis/string) 2.2.0
 (`parity/packages.tsv`). opis/uri and opis/json-schema use it.
@@ -22,8 +22,8 @@ every code point of the case maps through each mode):
 calls `iconv()`: an encoding `encoding_rs` does not know gives the same
 `UnicodeException` as an encoding `iconv()` does not know.
 
-Not ported: `__serialize()` / `__unserialize()` (no PHP serialization in
-this port).
+The known differences from PHP are in
+[docs/differences.md](https://github.com/php2rust/opis--json-schema-rs/blob/main/docs/differences.md).
 
 Upstream quirk kept: `fromCodePoints()` checks `is_int($codes)` (the
 array), so it throws `InvalidCodePointException` for any non-empty list.

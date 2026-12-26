@@ -15,8 +15,8 @@
 
 use std::cmp::Ordering;
 
-use php_value::ops::to_float;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::ops::to_float;
+use php2rs_compatibility_tools::value::value::Value;
 
 use super::{args, error, invalid_data};
 use crate::errors::ValidationError;

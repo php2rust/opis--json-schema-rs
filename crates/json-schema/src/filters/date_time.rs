@@ -1,12 +1,12 @@
 //! `DateTimeFilters`: the `min-date`, `max-date`, `not-date`,
 //! `min-time`, `max-time`, `min-datetime` and `max-datetime` filters.
-//! Dates are read by `new DateTime($value, $timezone)` (php2rust-date).
+//! Dates are read by `new DateTime($value, $timezone)` (`php2rs-compatibility-tools`).
 //!
 //! Upstream: opis/json-schema src/Filters/DateTimeFilters.php
 
-use php_date::{DateError, DateTimeImmutable, DateTimeZone};
-use php_value::array::PhpArray;
-use php_value::value::{Thrown, Value};
+use php2rs_compatibility_tools::date::{DateError, DateTimeImmutable, DateTimeZone};
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::{Thrown, Value};
 
 use crate::errors::CallableError;
 use crate::php;

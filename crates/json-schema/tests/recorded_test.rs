@@ -11,14 +11,14 @@
 
 use std::fs;
 
-use opis_json_schema::errors::CallableError;
-use opis_json_schema::filters::date_time;
-use opis_json_schema::formats;
-use opis_json_schema::helper::{self, Math};
-use opis_json_schema::resolvers::{ContentEncodingResolver, FormatResolver};
-use php_value::array::PhpArray;
-use php_value::base64;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::base64;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_json_schema::errors::CallableError;
+use php2rs_opis_json_schema::filters::date_time;
+use php2rs_opis_json_schema::formats;
+use php2rs_opis_json_schema::helper::{self, Math};
+use php2rs_opis_json_schema::resolvers::{ContentEncodingResolver, FormatResolver};
 use serde_json::{Value as Json, json};
 
 use crate::common;

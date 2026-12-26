@@ -9,9 +9,9 @@
 //! Upstream: opis/json-schema src/Filters/SchemaExistsFilter.php
 //! Upstream: opis/json-schema src/Filters/SlotExistsFilter.php
 
-use opis_uri::{TemplateError, UriTemplate};
-use php_value::array::PhpArray;
-use php_value::value::{Thrown, Value};
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::{Thrown, Value};
+use php2rs_opis_uri::{TemplateError, UriTemplate};
 
 use crate::errors::CallableError;
 use crate::json_pointer::JsonPointer;

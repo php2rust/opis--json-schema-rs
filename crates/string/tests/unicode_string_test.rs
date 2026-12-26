@@ -4,8 +4,8 @@
     reason = "test names follow the upstream PHPUnit methods"
 )]
 
-use opis_string::unicode_string::TRIM_MASK;
-use opis_string::{AccessError, Invalid, Mode, UnicodeError, UnicodeString as Wstr};
+use php2rs_opis_string::unicode_string::TRIM_MASK;
+use php2rs_opis_string::{AccessError, Invalid, Mode, UnicodeError, UnicodeString as Wstr};
 use rstest::rstest;
 
 #[expect(clippy::unwrap_used, reason = "the test strings are valid UTF-8")]

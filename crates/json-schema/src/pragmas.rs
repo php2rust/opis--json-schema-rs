@@ -13,9 +13,9 @@
 
 use std::sync::Arc;
 
-use php_value::array::{Key, PhpArray};
-use php_value::ops::{to_float, to_int, to_string};
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::ops::{to_float, to_int, to_string};
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::exceptions::Error;
 use crate::schema::{Pragma, PragmaState, Variables};

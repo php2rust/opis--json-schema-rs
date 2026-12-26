@@ -17,15 +17,15 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
-use opis_json_schema::parsers::schema_parser::Resolvers;
-use opis_json_schema::resolvers::SchemaResolver;
-use opis_json_schema::validator::{SchemaSource, SlotsInput};
-use opis_json_schema::{Error, SchemaLoader, SchemaParser, Validator};
-use php_value::array::PhpArray;
-use php_value::constants::Registry;
-use php_value::serialize::{Classes, unserialize};
-use php_value::value::Value;
-use php_value::{json, ops};
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::constants::Registry;
+use php2rs_compatibility_tools::value::serialize::{Classes, unserialize};
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_compatibility_tools::value::{json, ops};
+use php2rs_opis_json_schema::parsers::schema_parser::Resolvers;
+use php2rs_opis_json_schema::resolvers::SchemaResolver;
+use php2rs_opis_json_schema::validator::{SchemaSource, SlotsInput};
+use php2rs_opis_json_schema::{Error, SchemaLoader, SchemaParser, Validator};
 use serde_json::Value as Json;
 
 /// `tests/data/...`.
@@ -53,7 +53,7 @@ pub fn validator(options: PhpArray) -> Validator {
     Validator::new(
         Some(Arc::new(loader)),
         1,
-        opis_json_schema::StopAt::FirstError,
+        php2rs_opis_json_schema::StopAt::FirstError,
     )
 }
 
@@ -109,7 +109,7 @@ fn cases(class: &str) -> Vec<Case> {
 
 /// PHP's answer for a result, in the recorder's words (an exception is
 /// only told apart as a `SchemaException` or not).
-fn answer(result: &Result<Option<opis_json_schema::ValidationError>, Error>) -> String {
+fn answer(result: &Result<Option<php2rs_opis_json_schema::ValidationError>, Error>) -> String {
     match result {
         Ok(None) => "valid".to_owned(),
         Ok(Some(_)) => "invalid".to_owned(),

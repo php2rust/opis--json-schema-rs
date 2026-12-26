@@ -9,7 +9,7 @@
 
 use std::sync::Arc;
 
-use php_value::array::Key;
+use php2rs_compatibility_tools::value::array::Key;
 
 use super::{
     KeywordValidatorParser, ParseResult, SchemaParser, Shared, keyword_exception, keyword_exists,

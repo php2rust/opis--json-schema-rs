@@ -16,12 +16,13 @@ scope is recorded in each crate README.
    Record vectors from real PHP for what tests leave open (a recorder in
    `oracle/recorders/`, a target in `scripts/record.sh`).
 3. Update the crate README's contract table. Nothing outside it is claimed.
+   Record each difference from PHP in `docs/differences.md`.
 
 ## Rules
 
 - No PHP source code (php-src) in this repository. The Opis packages'
   source and tests (Apache-2.0) are the specification. PHP behaviour that many
-  ports share belongs in php2rust-compatibility-tools; behaviour only this
+  ports share belongs in php2rs-compatibility-tools; behaviour only this
   port needs stays here (a `php` module in the crate). Learn both from the oracle.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.

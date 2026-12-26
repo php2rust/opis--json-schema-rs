@@ -15,7 +15,7 @@
 
 use std::{error, fmt};
 
-use php_value::value::{Thrown, Value};
+use php2rs_compatibility_tools::value::value::{Thrown, Value};
 
 use crate::info::{DataInfo, SchemaInfo};
 use crate::schema::SchemaRef;

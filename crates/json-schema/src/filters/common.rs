@@ -2,23 +2,20 @@
 //!
 //! Upstream: opis/json-schema src/Filters/CommonFilters.php
 
-use php_value::array::PhpArray;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::errors::CallableError;
 use crate::php;
 
 /// `CommonFilters::Regex($value, $args)`: whether the string matches
 /// `$args['pattern']` (false for a pattern that does not compile).
-#[expect(
-    clippy::unnecessary_wraps,
-    reason = "the signature of a filter callable"
-)]
 pub fn regex(value: &Value, args: &PhpArray) -> Result<bool, CallableError> {
     let Some(Value::String(pattern)) = args.get(&"pattern".into()) else {
         return Ok(false);
     };
-    Ok(php::preg_match(pattern.as_bytes(), php::string_of(value).as_bytes()).unwrap_or(false))
+    php::preg_match(pattern.as_bytes(), php::string_of(value).as_bytes())
+        .map_err(|e| CallableError::Error(Box::new(e)))
 }
 
 /// `CommonFilters::Equals($value, $args)`: `$value == $args['value']`, or

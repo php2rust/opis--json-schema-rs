@@ -1,8 +1,8 @@
-# opis-json-schema
+# php2rs-opis-json-schema
 
 A Rust port of [opis/json-schema](https://github.com/opis/json-schema) 2.6.3
 (`parity/packages.tsv`): a JSON Schema validator for drafts 06, 07,
-2019-09 and 2020-12. It uses the `opis-string` and `opis-uri` crates of
+2019-09 and 2020-12. It uses the `php2rs-opis-string` and `php2rs-opis-uri` crates of
 this repository.
 
 ## Contract
@@ -21,6 +21,14 @@ What is ported and checked against PHP 8.4:
   format of the format resolver, IDN host names and e-mail addresses,
   `Helper::isMultipleOf()` with and without bcmath,
   `quoted_printable_decode()` and the date-time filters.
+- 2,000 generated schemas with a value
+  (`scripts/record.sh json-schema json_schema_generated`): every keyword of
+  every draft, references, `$data`, `$filters`, `$pragma`, `$map` and
+  `$error`; the result, the formatted errors, the exception and the value
+  after the validation. 45,000 more gave the same answers, apart from the
+  differences in the list below.
+- 5,000 generated host names (`scripts/record.sh json-schema
+  idn_generated`, PHP 8.3 with ICU 74.2).
 
 | Upstream | Rust | Notes |
 | --- | --- | --- |
@@ -34,29 +42,15 @@ What is ported and checked against PHP 8.4:
 | `Pragma`, `Pragmas\*` | `pragmas` | |
 | `Resolvers\*`, `Format`, `Filter`, `ContentEncoding`, `ContentMediaType` | `resolvers` | A PHP callable is a Rust closure. |
 | `Formats\*`, `Filters\*` | `formats`, `filters` | |
-| `Errors\*` | `errors`, `error_formatter` | `ErrorFormatter` returns php-value `PhpArray`s / `Value`s like PHP. |
+| `Errors\*` | `errors`, `error_formatter` | `ErrorFormatter` returns `PhpArray`s / `Value`s like PHP. |
 | `Exceptions\*` | `exceptions` | One `SchemaException` enum with PHP's class names and messages. |
 | `Info\*`, `Variables\*`, `JsonPointer`, `Uri`, `Helper` | `info`, `variables`, `json_pointer`, `uri`, `helper` | |
 
-JSON data is a php-value `Value`, as `json_decode()` gives it (objects
+JSON data is a `Value` of `php2rs-compatibility-tools`, as `json_decode()` gives it (objects
 are `stdClass`).
 
-## Differences from PHP
-
-- `contentMediaType` checks only `application/json` like upstream; for
-  other types upstream asks `finfo`, which is not ported. Such content is
-  valid only when it is empty.
-- `SchemaLoader` gives each schema without an id a counter-based id
-  (upstream uses `spl_object_id()`), and its URI cache uses the full URI
-  as key (upstream uses its `md5()`). The ids are internal.
-- php-pcre does not translate a few PCRE features (for example POSIX
-  classes such as `[[:alpha:]]` with `/u`). The `regex` format counts
-  such a pattern as valid, as PHP does; the `pattern` and
-  `patternProperties` keywords cannot use it and give an error.
-- IDN: the Rust `idna` crate always does the bidi check, which PHP's
-  ICU default does not do. Host names that fail only that check go
-  through a second path without it.
-- Exceptions have no file, line or stack trace.
+The known differences from PHP are in
+[docs/differences.md](https://github.com/php2rust/opis--json-schema-rs/blob/main/docs/differences.md).
 
 Upstream quirk kept: PHPUnit runs the data providers of `AbstractTest`
 with one shared validator. The Rust tests run each draft with a fresh

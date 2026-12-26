@@ -14,9 +14,9 @@
 
 use std::sync::{Arc, Mutex, OnceLock};
 
-use opis_uri::{TemplateError, UriTemplate};
-use php_value::array::Key;
-use php_value::value::{Thrown, Value};
+use php2rs_compatibility_tools::value::array::Key;
+use php2rs_compatibility_tools::value::value::{Thrown, Value};
+use php2rs_opis_uri::{TemplateError, UriTemplate};
 
 use super::{args, error};
 use crate::exceptions::{Error, SchemaException, UnresolvedKind};

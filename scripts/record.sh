@@ -22,6 +22,8 @@ elif [[ -n ${ORACLE_IMAGE:-} ]]; then
   docker run --rm -v "$root:/work:ro" -w /work --entrypoint php "$ORACLE_IMAGE" \
     -d display_errors=stderr "$recorder" > "$out"
 else
+  # The first run builds the image; its log must not go into the JSON.
+  docker compose -f oracle/compose.yaml build --quiet >&2
   docker compose -f oracle/compose.yaml run --rm -T php "$recorder" > "$out"
 fi
 echo "wrote $out"

@@ -4,7 +4,7 @@
     reason = "test names follow the upstream PHPUnit methods"
 )]
 
-use opis_uri::Uri;
+use php2rs_opis_uri::Uri;
 use rstest::rstest;
 
 // uriProvider(): RFC 3986 section 5.4, base `http://a/b/c/d;p?q`.

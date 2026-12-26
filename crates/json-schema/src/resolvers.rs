@@ -22,9 +22,9 @@ use std::path::Path;
 use std::sync::{Arc, RwLock, RwLockReadGuard, RwLockWriteGuard};
 use std::{fmt, fs};
 
-use php_value::array::PhpArray;
-use php_value::base64;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::base64;
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::errors::CallableError;
 use crate::schema::{ContentEncoding, ContentMediaType, Filter, Format, SchemaRef};

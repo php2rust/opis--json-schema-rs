@@ -4,10 +4,10 @@
     reason = "test names follow the upstream PHPUnit methods"
 )]
 
-use opis_json_schema::helper;
-use php_value::array::PhpArray;
-use php_value::object::StdClass;
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::PhpArray;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::value::Value;
+use php2rs_opis_json_schema::helper;
 
 fn assoc(entries: Vec<(&str, Value)>) -> Value {
     let mut array = PhpArray::new();

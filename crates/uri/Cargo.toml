@@ -1,10 +1,17 @@
 [package]
-name = "opis-uri"
-version = "0.1.0"
+name = "php2rs-opis-uri"
+# This crate's own version, then the version of opis/uri it ports.
+version = "0.1.0+1.2.0"
 edition = "2024"
 license = "Apache-2.0"
+# Not published before the owner's decision.
 publish = false
-description = "Port of opis/uri"
+description = "Port of opis/uri to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/opis--json-schema-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "opis", "uri", "uri-template", "punycode"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
 
@@ -13,9 +20,8 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
-opis-string = { workspace = true }
-php-pcre = { workspace = true }
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["regex", "value"] }
+php2rs-opis-string = { workspace = true }
 
 [dev-dependencies]
 rstest = { workspace = true }

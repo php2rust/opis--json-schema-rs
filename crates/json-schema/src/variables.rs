@@ -12,8 +12,8 @@
 
 use std::sync::{Arc, OnceLock};
 
-use php_value::array::{Key, PhpArray};
-use php_value::value::Value;
+use php2rs_compatibility_tools::value::array::{Key, PhpArray};
+use php2rs_compatibility_tools::value::value::Value;
 
 use crate::json_pointer::JsonPointer;
 use crate::php;

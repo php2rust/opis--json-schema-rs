@@ -6,7 +6,7 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-pub use opis_uri::{Components, Uri, UriRef};
+pub use php2rs_opis_uri::{Components, Uri, UriRef};
 
 /// `Uri::$useNormalizedComponents`.
 static USE_NORMALIZED_COMPONENTS: AtomicBool = AtomicBool::new(false);

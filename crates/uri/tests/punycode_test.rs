@@ -4,7 +4,7 @@
     reason = "test names follow the upstream PHPUnit methods"
 )]
 
-use opis_uri::{Punycode, PunycodeError};
+use php2rs_opis_uri::{Punycode, PunycodeError};
 use rstest::rstest;
 
 #[rstest]
