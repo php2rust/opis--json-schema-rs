@@ -18,7 +18,9 @@ use php2rs_opis_json_schema::errors::CallableError;
 use php2rs_opis_json_schema::filters::date_time;
 use php2rs_opis_json_schema::formats;
 use php2rs_opis_json_schema::helper::{self, Math};
-use php2rs_opis_json_schema::resolvers::{ContentEncodingResolver, FormatResolver};
+use php2rs_opis_json_schema::resolvers::{
+    ContentEncodingResolver, ContentMediaTypeResolver, FormatResolver,
+};
 use serde_json::{Value as Json, json};
 
 use crate::common;
@@ -99,6 +101,11 @@ fn answer(function: &str, args: &[Json]) -> Json {
             let decoded =
                 ContentEncodingResolver::decode_quoted_printable(&text(0)).unwrap_or_default();
             json!({"ok": base64::encode(&decoded)})
+        }
+        "IsEncodedAsType" => {
+            let content = base64::decode(&text(0));
+            let media_type = String::from_utf8(text(1)).expect("UTF-8");
+            json!({"ok": ContentMediaTypeResolver::is_encoded_as_type(&content, &media_type)})
         }
         _ => panic!("unknown function {function}"),
     }

@@ -25,6 +25,7 @@ use std::{fmt, fs};
 use php2rs_compatibility_tools::value::array::PhpArray;
 use php2rs_compatibility_tools::value::base64;
 use php2rs_compatibility_tools::value::value::Value;
+use php2rs_rustfony_fileinfo::buffer_mime_type;
 
 use crate::errors::CallableError;
 use crate::schema::{ContentEncoding, ContentMediaType, Filter, Format, SchemaRef};
@@ -975,11 +976,10 @@ impl ContentMediaTypeResolver {
         php::json_decode(value).is_some()
     }
 
-    /// `ContentMediaTypeResolver::IsEncodedAsType($value, $type)`. PHP
-    /// asks libmagic (`finfo`) for the media type; this port has no
-    /// libmagic and knows only `application/x-empty` (empty content),
-    /// which is always accepted.
-    pub const fn is_encoded_as_type(value: &[u8], _type: &str) -> bool {
-        value.is_empty()
+    /// `ContentMediaTypeResolver::IsEncodedAsType($value, $type)`: `finfo`
+    /// finds `$type`, or the content is empty.
+    pub fn is_encoded_as_type(value: &[u8], r#type: &str) -> bool {
+        let found = buffer_mime_type(value).unwrap_or_default();
+        found == r#type || found == "application/x-empty"
     }
 }
