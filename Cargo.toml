@@ -17,6 +17,8 @@ resolver = "3"
 # .cargo/config.toml.
 [workspace.dependencies]
 php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+# finfo, for `contentMediaType`.
+php2rs-rustfony-fileinfo = { version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 # This repository's own crates.
 php2rs-opis-string = { version = "0.1.0", path = "crates/string" }
 php2rs-opis-uri = { version = "0.1.0", path = "crates/uri" }

@@ -2,8 +2,8 @@
 // Records the opis/json-schema parts the Rust port writes by hand: every
 // string format of FormatResolver (FILTER_VALIDATE_EMAIL, idn_to_ascii(),
 // the date, URI and IP checks), IriFormats::idn(), Helper::isMultipleOf()
-// with and without bcmath, quoted_printable_decode() and the
-// DateTimeFilters. Output: a JSON list of {fn, args, result} where a
+// with and without bcmath, quoted_printable_decode(), the
+// DateTimeFilters and ContentMediaTypeResolver::IsEncodedAsType(). Output: a JSON list of {fn, args, result} where a
 // result is {ok: value} or {error: short class}; one case per line.
 declare(strict_types=1);
 
@@ -28,6 +28,7 @@ spl_autoload_register(function (string $class) use ($upstream): void {
 use Opis\JsonSchema\Filters\DateTimeFilters;
 use Opis\JsonSchema\Formats\IriFormats;
 use Opis\JsonSchema\Helper;
+use Opis\JsonSchema\Resolvers\ContentMediaTypeResolver;
 use Opis\JsonSchema\Resolvers\FormatResolver;
 
 $out = [];
@@ -145,6 +146,23 @@ foreach (['MinTime', 'MaxTime'] as $filter) {
         foreach (['10:00:00', '10:00:00Z'] as $value) {
             $run("filter:$filter", [$time, ['value' => $value]], fn ($t, $a) => DateTimeFilters::$filter($t, $a));
         }
+    }
+}
+
+// The text is in base64
+$contents = [
+    '', 'a', "\0", 'Hello world', "caf\u{e9}", "caf\xe9", '{"a": 1}', '[1, 2', "a,b\n1,2\n3,4\n", "{\"a\":1}\n{\"a\":2}\n",
+    '<?php echo 1;', '<!DOCTYPE html><html></html>', '<?xml version="1.0"?><a/>', '<svg xmlns="http://www.w3.org/2000/svg"/>',
+    "#!/bin/sh\necho 1\n", "#!/usr/bin/env python3\nprint(1)\n", "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n", '{\rtf1\ansi a}',
+    "%PDF-1.4\n", 'GIF89a', "\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\1\0\0\0\1\x08\x06\0\0\0", "\xff\xd8\xff\xe0\0\x10JFIF\0",
+    "RIFF\x24\0\0\0WEBPVP8 ", "RIFF\x24\0\0\0WAVEfmt ", "PK\x03\x04\x14\0\0\0\x08\0", "\x1f\x8b\x08\0\0\0\0\0\0\x03", "ID3\x03\0\0\0\0\0\0",
+    "\x7fELF\2\1\1\0", "OggS\0\2", "\0\0\0\x18ftypmp42\0\0\0\0mp42isom", "\xfe\xff\0a\0b", "\1\2\3\4",
+];
+$finfo = new finfo(\FILEINFO_MIME_TYPE);
+foreach ($contents as $content) {
+    foreach (array_unique([$finfo->buffer($content), 'text/plain', 'TEXT/PLAIN', 'application/json', 'application/octet-stream', '']) as $type) {
+        $run('IsEncodedAsType', [base64_encode($content), $type],
+            fn ($v, $t) => ContentMediaTypeResolver::IsEncodedAsType(base64_decode($v), $t));
     }
 }
 

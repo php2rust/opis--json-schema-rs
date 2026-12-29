@@ -26,6 +26,7 @@ idna_adapter = { workspace = true }
 num-bigint = { workspace = true }
 php2rs-opis-string = { workspace = true }
 php2rs-opis-uri = { workspace = true }
+php2rs-rustfony-fileinfo = { workspace = true }
 # Stack space for schemas inside schemas (ValidationContext::nested()).
 stacker = "0.1.25"
 

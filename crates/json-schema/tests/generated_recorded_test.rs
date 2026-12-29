@@ -81,13 +81,6 @@ fn answer(case: &Json) -> (Json, String) {
                 Error::Runtime(_) => "RuntimeException".to_owned(),
                 Error::Thrown(t) => String::from_utf8_lossy(t.class.as_bytes()).into_owned(),
             };
-            // The date module has its own error for a text that it cannot read.
-            if class == "Unsupported" {
-                return (
-                    json!({"throws": "DateMalformedStringException"}),
-                    encode(&data),
-                );
-            }
             json!({"throws": class, "message": error.message()})
         }
     };
@@ -103,9 +96,6 @@ fn generated_schemas_match_php() {
     for case in &cases {
         let (result, after) = answer(case);
         let mut expected = case["result"].clone();
-        if expected["throws"] == json!("DateMalformedStringException") {
-            expected = json!({"throws": "DateMalformedStringException"});
-        }
         // PHP adds the place of the call to the message of a TypeError.
         if let Some((message, _)) = expected["message"]
             .as_str()
@@ -141,8 +131,8 @@ fn generated_host_names_match_php() {
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 
-/// PHP takes these: `finfo` finds the type, the pattern has a recursion,
-/// `new DateTime()` reads the text, and the class has no `toNull()`.
+/// PHP does otherwise: it takes the recursion of a pattern, and the class
+/// has no `toNull()`.
 #[test]
 fn differences_from_php() {
     let validate = |data: &str, schema: &str| {
@@ -152,11 +142,6 @@ fn differences_from_php() {
             Err(error) => error.message(),
         }
     };
-    let media =
-        r#"{"$schema":"http://json-schema.org/draft-07/schema#","contentMediaType":"text/plain"}"#;
-    assert_eq!(validate(r#""Hello world""#, media), "false");
-    assert_eq!(validate(r#""""#, media), "true");
-
     assert_eq!(validate(r#""(?R)?a""#, r#"{"format":"regex"}"#), "true");
     assert_eq!(validate(r#""(?(/""#, r#"{"format":"regex"}"#), "true");
     for schema in [
@@ -171,10 +156,6 @@ fn differences_from_php() {
         r#"{"patternProperties":{"^(?:a|b(?R))$":true}}"#,
     );
     assert!(error.starts_with("PCRE feature not supported"), "{error}");
-
-    let date = r#"{"$filters":{"$func":"min-date","$vars":{"value":"1.2.3.4"}}}"#;
-    let error = validate(r#""2020-01-01""#, date);
-    assert_eq!(error, "date text not supported by this port: 1.2.3.4");
 
     let cast = r#"{"$pragma":{"cast":"null"},"type":"null"}"#;
     assert_eq!(validate(r#""1""#, cast), "true");
