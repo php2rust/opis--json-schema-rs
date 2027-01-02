@@ -11,7 +11,7 @@ repository = "https://github.com/php2rust/opis--json-schema-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "opis", "string", "unicode"]
-include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
+include = ["/src", "/res", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
 
