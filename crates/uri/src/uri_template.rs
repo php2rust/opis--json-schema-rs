@@ -113,7 +113,7 @@ enum Item {
     },
 }
 
-/// `UriTemplate`.
+/// `UriTemplate`: an RFC 6570 template, such as `/users/{id}{?page}`.
 #[derive(Debug, Clone, Default)]
 pub struct UriTemplate {
     uri: String,
@@ -122,7 +122,8 @@ pub struct UriTemplate {
 }
 
 impl UriTemplate {
-    /// `new UriTemplate($uri_template)`.
+    /// `new UriTemplate($uri_template)`: the template is parsed by
+    /// [`Self::resolve`].
     #[must_use]
     pub fn new(uri_template: &str) -> Self {
         Self {
