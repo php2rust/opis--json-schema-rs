@@ -10,7 +10,7 @@ description = "Port of opis/uri to Rust, with the behaviour of the PHP package"
 repository = "https://github.com/php2rust/opis--json-schema-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
-keywords = ["php", "php2rust", "opis", "uri", "uri-template", "punycode"]
+keywords = ["php", "php2rust", "opis", "uri", "uri-template"]
 include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false

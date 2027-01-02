@@ -26,7 +26,7 @@ use php2rs_opis_string::{Mode, UnicodeError, UnicodeString};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TemplateError {
     /// `TypeError`: `encodeTemplateString()` got a list item that is not
-    /// a string (PHP adds ", called in <file> on line <n>", which a port
+    /// a string (PHP adds `, called in <file> on line <n>`, which a port
     /// has no source for).
     Type(String),
     /// `Error` from a `(string)` cast of an object.
