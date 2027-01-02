@@ -164,7 +164,7 @@ impl<'a> From<&'a Components> for UriRef<'a> {
     }
 }
 
-/// `Uri`.
+/// `Uri`: a URI reference in its components. `Display` writes it.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
 pub struct Uri {
     components: Components,
@@ -376,7 +376,7 @@ impl Uri {
         })
     }
 
-    /// `isValidPort($port)`.
+    /// `isValidPort($port)`: 0 to 65535.
     #[must_use]
     pub const fn is_valid_port(port: i64) -> bool {
         port >= 0 && port <= 65535
@@ -499,7 +499,8 @@ impl Uri {
         Some(components)
     }
 
-    /// `resolveComponents($uri)`.
+    /// `resolveComponents($uri)`: the components of a URI, of a text that is
+    /// parsed, or as given. `None` if the text does not parse.
     #[must_use]
     pub fn resolve_components<'a>(uri: impl Into<UriRef<'a>>) -> Option<Components> {
         match uri.into() {
@@ -652,7 +653,8 @@ impl Uri {
         components
     }
 
-    /// `removeDotSegmentsFromPath($path)`.
+    /// `removeDotSegmentsFromPath($path)`: `/a/./b/../c` becomes `/a/c` (RFC
+    /// 3986, 5.2.4).
     #[must_use]
     pub fn remove_dot_segments_from_path(path: &str) -> String {
         // Fast check common simple paths
@@ -864,7 +866,8 @@ impl Uri {
         };
     }
 
-    /// `getSchemePort($scheme)`.
+    /// `getSchemePort($scheme)`: the default port of the scheme, if it is
+    /// known.
     #[must_use]
     pub fn get_scheme_port(scheme: &str) -> Option<i64> {
         KNOWN_PORTS

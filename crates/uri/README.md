@@ -6,8 +6,39 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-opis-uri
 
-A Rust port of [opis/uri](https://github.com/opis/uri) 1.2.0
-(`parity/packages.tsv`). opis/json-schema uses it.
+An unofficial Rust port of [opis/uri](https://github.com/opis/uri) 1.2.0: RFC
+3986 URIs (parse, validate, resolve, normalize), RFC 6570 URI templates and
+RFC 3492 Punycode.
+
+[Documentation](https://docs.rs/php2rs-opis-uri) ·
+[Source](https://github.com/php2rust/opis--json-schema-rs/tree/main/crates/uri) ·
+[Original PHP package](https://github.com/opis/uri)
+
+```toml
+[dependencies]
+php2rs-opis-uri = "0.1.0"
+php2rs-compatibility-tools = "0.1.0"
+```
+
+```rust
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_opis_uri::{Uri, UriTemplate};
+
+let base = Uri::create("https://example.com/docs/a/b.html", true).expect("a valid URI");
+assert_eq!(base.host(), Some("example.com"));
+assert_eq!(
+    base.resolve_ref("../c.html?x=1", true).to_string(),
+    "https://example.com/docs/c.html?x=1"
+);
+
+let mut variables = PhpArray::new();
+variables.insert("id", Value::from("a b"));
+let template = UriTemplate::new("https://example.com/users/{id}");
+assert_eq!(template.resolve(&variables)?, "https://example.com/users/a%20b");
+```
+
+Not affiliated with or endorsed by the Opis project. Apache License 2.0, as
+the original: see LICENSE and NOTICE.
 
 ## Contract
 
