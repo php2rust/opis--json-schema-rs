@@ -6,8 +6,20 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-opis-string
 
-A Rust port of [opis/string](https://github.com/opis/string) 2.2.0
-(`parity/packages.tsv`). opis/uri and opis/json-schema use it.
+An unofficial Rust port of [opis/string](https://github.com/opis/string)
+2.2.0: a string as a list of Unicode code points. The ports of opis/uri and
+opis/json-schema use it.
+
+[Documentation](https://docs.rs/php2rs-opis-string) ·
+[Source](https://github.com/php2rust/opis--json-schema-rs/tree/main/crates/string) ·
+[Original PHP package](https://github.com/opis/string)
+
+```rust
+use php2rs_opis_string::{Mode, UnicodeString};
+
+let text = UnicodeString::from("Crème Brûlée", None, Mode::KeepCase)?;
+assert_eq!(text.to_ascii(), "Creme Brulee");
+```
 
 ## Contract
 
