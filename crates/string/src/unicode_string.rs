@@ -3,14 +3,15 @@
 //! PHP passes a text argument as `string|self|int[]|string[]`; the port
 //! takes a [`Text`]. Methods that read a PHP string argument return
 //! `Err(UnicodeError::InvalidString)` where PHP throws on bad UTF-8.
-//! PHP's per-instance caches only save work, so the port recomputes.
-//! The `res/*.php` maps are kept as `res/*.tsv` (`scripts/string_maps.py`).
 //!
 //! Upstream: opis/string src/UnicodeString.php
 //! Upstream: opis/string res/ascii.php
 //! Upstream: opis/string res/fold.php
 //! Upstream: opis/string res/lower.php
 //! Upstream: opis/string res/upper.php
+
+// PHP's per-instance caches only save work, so the port recomputes. The
+// `res/*.php` maps are kept as `res/*.tsv` (`scripts/string_maps.py`).
 
 use std::cmp::Ordering;
 use std::collections::HashMap;
@@ -155,7 +156,7 @@ impl UnicodeString {
             .collect()
     }
 
-    /// `length()`.
+    /// `length()`: the number of code points.
     #[must_use]
     pub fn length(&self) -> i64 {
         to_i64(self.codes.len())
@@ -439,7 +440,8 @@ impl UnicodeString {
         Ok(Self::new(codes))
     }
 
-    /// `insert($text, $offset, $mode)` (`array_splice()` offsets).
+    /// `insert($text, $offset, $mode)`. A negative offset counts from the
+    /// end.
     pub fn insert<'a>(&self, text: impl Into<Text<'a>>, offset: i64, mode: Mode) -> Result<Self> {
         let mut codes = self.codes.clone();
         array_splice(
@@ -451,7 +453,9 @@ impl UnicodeString {
         Ok(Self::new(codes))
     }
 
-    /// `remove($offset, $length)` (`array_splice()` offsets).
+    /// `remove($offset, $length)`: the string without that part. A negative
+    /// offset counts from the end, and a negative length stops that far from
+    /// the end. `None` removes everything from the offset.
     #[must_use]
     pub fn remove(&self, offset: i64, length: Option<i64>) -> Self {
         let mut codes = self.codes.clone();
@@ -523,7 +527,8 @@ impl UnicodeString {
         Ok(Self::new(codes))
     }
 
-    /// `replaceAll($subject, $replace, $offset, $ignoreCase)`.
+    /// `replaceAll($subject, $replace, $offset, $ignoreCase)`: every match
+    /// from `$offset`.
     pub fn replace_all<'a, 'b>(
         &self,
         subject: impl Into<Text<'a>>,
@@ -595,7 +600,9 @@ impl UnicodeString {
         Ok(parts)
     }
 
-    /// `substring($start, $length)` (`array_slice()` offsets).
+    /// `substring($start, $length)`. A negative start counts from the end,
+    /// and a negative length stops that far from the end. `None` takes
+    /// everything from the start.
     #[must_use]
     pub fn substring(&self, start: i64, length: Option<i64>) -> Self {
         Self::new(array_slice(&self.codes, start, length))
@@ -624,7 +631,7 @@ impl UnicodeString {
         self.is_case(Mode::LowerCase)
     }
 
-    /// `isUpperCase()`.
+    /// `isUpperCase()`: no code point has an upper case map.
     #[must_use]
     pub fn is_upper_case(&self) -> bool {
         self.is_case(Mode::UpperCase)

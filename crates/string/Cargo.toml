@@ -3,14 +3,16 @@ name = "php2rs-opis-string"
 # This crate's own version, then the version of opis/string it ports.
 version = "0.1.0+2.2.0"
 edition = "2024"
+rust-version = "1.100"
 license = "Apache-2.0"
 # Not published before the owner's decision.
 publish = false
-description = "Port of opis/string to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of opis/string: Unicode strings by code point, with case maps, search, replace and trim. Part of https://php2rust.io. Source: https://github.com/php2rust/opis--json-schema-rs. Original: https://github.com/opis/string"
 repository = "https://github.com/php2rust/opis--json-schema-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "opis", "string", "unicode"]
+categories = ["text-processing"]
 include = ["/src", "/res", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
