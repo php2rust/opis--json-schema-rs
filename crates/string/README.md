@@ -14,6 +14,11 @@ opis/json-schema use it.
 [Source](https://github.com/php2rust/opis--json-schema-rs/tree/main/crates/string) ·
 [Original PHP package](https://github.com/opis/string)
 
+```toml
+[dependencies]
+php2rs-opis-string = "0.1.0"
+```
+
 ```rust
 use php2rs_opis_string::{Mode, UnicodeString};
 
